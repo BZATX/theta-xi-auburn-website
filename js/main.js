@@ -688,6 +688,26 @@ document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.classList.add("lightbox-open");
   }
 
+  /* TEMP MOCKUP: Philanthropy (and any) photo-open buttons reuse openLightbox. */
+  const photoOpens = [...document.querySelectorAll(".photo-open[data-lightbox-set]")];
+  if (photoOpens.length) {
+    const bySet = {};
+    photoOpens.forEach((btn) => {
+      const set = btn.dataset.lightboxSet;
+      (bySet[set] || (bySet[set] = [])).push(btn);
+    });
+    photoOpens.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const set = btn.dataset.lightboxSet;
+        const group = bySet[set] || [btn];
+        const photos = group.map((b) => b.dataset.lightboxSrc).filter(Boolean);
+        const start = Math.max(0, group.indexOf(btn));
+        const ordered = photos.slice(start).concat(photos.slice(0, start));
+        openLightbox(ordered, btn.dataset.lightboxTitle || "", btn);
+      });
+    });
+  }
+
   /* Photo gallery. A photo with a caption gets empty alt text: the caption
      describes it, and screen readers would otherwise read it twice. */
   const galleryMount = document.querySelector("[data-gallery]");
@@ -704,12 +724,23 @@ document.addEventListener("DOMContentLoaded", () => {
       galleryMount.innerHTML = photos
         .map(
           (p, i) => `
-        <figure class="gallery-item reveal d${(i % 4) + 1}">
+        <figure class="gallery-item reveal d${(i % 4) + 1}" tabindex="0" role="button" aria-label="${esc(p.caption || "View chapter photo")}">
           <img src="${esc(resolveImg(src(p)))}" alt="${p.caption ? "" : "Chapter photo"}" loading="lazy">
           ${p.caption ? `<figcaption class="gallery-caption">${esc(p.caption)}</figcaption>` : ""}
         </figure>`
         )
         .join("");
+      const galleryPhotos = photos.map((p) => resolveImg(src(p)));
+      galleryMount.querySelectorAll(".gallery-item").forEach((fig, i) => {
+        const open = () => {
+          const ordered = galleryPhotos.slice(i).concat(galleryPhotos.slice(0, i));
+          openLightbox(ordered, photos[i].caption || "Brotherhood", fig);
+        };
+        fig.addEventListener("click", open);
+        fig.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
       observeReveals(galleryMount);
     });
   }

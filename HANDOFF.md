@@ -1,11 +1,21 @@
 # Website handoff: current state
 
-**Last updated: Nov 13, 2026, 9:35 PM Eastern.** Update this file at the
+**Last updated: Nov 28, 2026, about 6:20 PM Eastern.** Update this file at the
 end of any work session that changes what's live, what's waiting, or
 what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
 
 ## At a glance
 
+- **Polish mockups 3–7 (Nov 28, not live).** Cursor branch
+  `cursor/mockups-polish-3-7-5e98` has temporary prototypes for lightbox
+  wiring, nav contrast, home crest/button motion, and recruitment timeline
+  craft, plus temp hero re-encodes for size comparison. Screenshots and a
+  plain-English ask-for-approval sit in the project store
+  (`docs/mockups-3-7.md`, `media/mockups-3-7/`). **Do not push to `main`
+  until Ben approves items.** Items 1–2 (gallery/news photos) are skipped
+  until photos are available. Claude’s unpublished
+  `claude/great-sagan-6b17gi` already has a nav-contrast fix that overlaps
+  item 5 — reconcile if both ship.
 - **Backlog fixes pushed to `main` on Oct 21 (evening).** The owner asked
   for all 32 open items in `BACKLOG.md` to be fixed and said "push to main"
   after reviewing screenshots. 30 are fixed (see "Last publish" below); #22
@@ -45,7 +55,8 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** nothing.
+- **Waiting to go live:** nothing on `main`. Mockup prototypes for polish
+  items 3–7 are waiting on Ben’s approve/tweak/drop (see above).
 - **Polish pass pushed to `main` on Nov 13, 2026, about 9:20 PM Eastern**
   (`5ee7602`, owner's "push to main", one Netlify deploy). Found by looking
   at every page at phone, tablet and laptop width in light and dark mode.

@@ -355,10 +355,13 @@ main { display: block; }
   letter-spacing: 0.3em;
   text-transform: uppercase;
   display: block;
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff; /* TEMP MOCKUP item 5: full white for 4.5:1 over bright sky */
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); /* legible over bright patches of the photo */
 }
 .navbar.scrolled .brand-sub { color: var(--text-mid); text-shadow: none; }
+/* TEMP MOCKUP: keep logo line on one row on narrow phones (from Claude branch) */
+@media (max-width: 389px) { .brand-text .brand-sub { letter-spacing: 0.18em; } }
+@media (max-width: 359px) { .brand-text .brand-sub { letter-spacing: 0.1em; } }
 
 .nav-links {
   display: flex;
@@ -376,7 +379,7 @@ main { display: block; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
+  color: #fff; /* TEMP MOCKUP item 5: full white; 0.88 fell under 4.5:1 over bright sky */
   padding: 0.6rem 0.95rem;
   border-radius: 6px;
   position: relative;
@@ -632,6 +635,15 @@ main { display: block; }
     radial-gradient(900px 500px at 50% 30%, rgba(2, 10, 24, 0.05), rgba(2, 10, 24, 0.4)),
     linear-gradient(180deg, rgba(2, 12, 28, 0.55) 0%, rgba(3, 20, 42, 0.45) 50%, rgba(5, 20, 42, 0.3) 100%);
 }
+/* TEMP MOCKUP item 5: extra shade behind the menu so white nav text clears 4.5:1 */
+.hero-veil::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--nav-height) + 4.5rem);
+  background: linear-gradient(180deg, rgba(2, 12, 28, 0.24), rgba(2, 12, 28, 0));
+  pointer-events: none;
+}
 
 .hero-content {
   width: min(880px, 92%);
@@ -641,6 +653,22 @@ main { display: block; }
   width: 92px;
   margin: 0 auto 1.6rem;
   filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+/* TEMP MOCKUP item 6: crest settles once; primary Rush button soft one-shot breath */
+.hero .hero-crest {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: crestSettle 0.28s var(--ease-smooth) 0.12s forwards;
+}
+@keyframes crestSettle {
+  to { opacity: 1; transform: none; }
+}
+.hero .hero-actions .btn-primary {
+  animation: rushBreath 1.15s var(--ease-smooth) 0.55s 1;
+}
+@keyframes rushBreath {
+  0%, 100% { box-shadow: 0 10px 26px rgba(178, 57, 9, 0.32); }
+  45% { box-shadow: 0 16px 38px rgba(178, 57, 9, 0.48); }
 }
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 4.4rem);
@@ -1358,7 +1386,7 @@ html.lightbox-open { overflow: hidden; }
   background: linear-gradient(180deg, var(--azure), var(--orange-bright));
   border-radius: 2px;
 }
-.timeline-item { position: relative; padding-bottom: 2.4rem; }
+.timeline-item { position: relative; padding-bottom: 2.4rem; padding-left: 0.35rem; }
 .timeline-item:last-child { padding-bottom: 0; }
 .timeline-item::before {
   content: "";
@@ -1372,14 +1400,56 @@ html.lightbox-open { overflow: hidden; }
   border: 3px solid var(--azure);
   box-shadow: 0 0 0 5px rgba(0, 114, 206, 0.14);
 }
+/* TEMP MOCKUP item 7: left accent fills as each item reveals */
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: -0.05rem;
+  top: 0.15rem;
+  bottom: 0.6rem;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--azure), var(--orange-bright));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.55s var(--ease-smooth);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.timeline-item.in::after,
+.timeline-item.reveal.in::after {
+  transform: scaleY(1);
+}
 .timeline-year {
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-display); /* TEMP MOCKUP item 7: stronger Playfair year */
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
   color: var(--azure-text);
+  display: inline-block;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--azure-text) 55%, transparent);
 }
 .timeline-item h3 { margin: 0.3rem 0 0.5rem; font-size: 1.25rem; }
+/* TEMP MOCKUP item 3: clickable philanthropy / gallery photos */
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: var(--radius-lg);
+}
+.photo-open:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 3px;
+}
+.gallery-item[role="button"] { cursor: zoom-in; }
+.gallery-item[role="button"]:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 3px;
+}
 
 /* Gallery */
 .gallery-grid {
@@ -1837,6 +1907,10 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   }
   .reveal { opacity: 1; translate: none; }
   .hero-bg { animation: none; } /* top photos stay still */
+  /* TEMP MOCKUP item 6: reduced-motion sees the final crest/button state */
+  .hero .hero-crest { opacity: 1; transform: none; animation: none; }
+  .hero .hero-actions .btn-primary { animation: none; }
+  .timeline-item::after { transform: scaleY(1); }
 }
 
 /* ============================================================
