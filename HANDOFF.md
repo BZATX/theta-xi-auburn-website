@@ -1,6 +1,6 @@
 # Website handoff: current state
 
-**Last updated: Nov 28, 2026, about 8:00 PM Eastern.** Update this file at the
+**Last updated: Nov 28, 2026, about 8:35 PM Eastern.** Update this file at the
 end of any work session that changes what's live, what's waiting, or
 what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
 
@@ -17,27 +17,24 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Nov 13 polish pass (next item but one) is the latest
-  publish. Before that, the Oct 23 security review fixes and the new privacy
-  wording were pushed to `main` on Oct 24, 2026, about 10:55 AM Eastern
+- **Live site:** the Nov 28 polish batch (next item) is the latest publish.
+  Stylesheet is `main.css?v=46`. Before that: Nov 13 polish pass (`5ee7602`),
+  then the Oct 23 security review fixes and privacy wording on Oct 24
   (`a8109e9`, `02a6269`, `d4b7468`, plus Cursor's `AGENTS.md` note
-  `3b914f4`), one Netlify deploy. The owner should check that the Privacy
-  page's "Who Can See It" section mentions the AI assistant. Before that:
-  `2ff53ec` (Oct 23) set the home page Active Brothers count to 39 (the
-  owner confirmed it live on Oct 24), `b82651b` (Oct 22, 2:07 PM Eastern) replaced the summer rush
-  Instagram post with the initiation post, and `e0ce474` (Oct 22, 1:49 PM
-  Eastern) stacked the Instagram posts in two columns. Stylesheet on
-  live `main` is still `main.css?v=45` (Nov 13 polish). The waiting
-  polish batch bumps to v46 on its branch. Later commits on `main` that
-  only change docs should carry `[skip netlify]`, so they don't publish
-  anything or use credits.
+  `3b914f4`). The owner should check that the Privacy page's "Who Can See
+  It" section mentions the AI assistant. Before that: `2ff53ec` (Oct 23)
+  set Active Brothers to 39, `b82651b` (Oct 22) swapped the Instagram list,
+  and `e0ce474` (Oct 22) stacked Instagram in two columns. Later commits on
+  `main` that only change docs should carry `[skip netlify]`, so they don't
+  publish anything or use credits.
 - **Branches:** Netlify's production branch is `main`, and since Oct 21
   GitHub's default branch is `main` too. A GitHub ruleset, "Protect Main"
   (added Oct 21), stops anyone deleting `main` or force-pushing to it;
-  normal pushes work as before. Don't rebase or rewrite `main`'s history. Claude's working branch is
-  `claude/great-sagan-6b17gi`; Cursor's polish batch is
-  `cursor/ship-polish-batch-42d3`; other tools use their own (`cursor/…`,
-  `grok/…`). Only one tool works on the site at a time.
+  normal pushes work as before. Don't rebase or rewrite `main`'s history.
+  Claude's working branch is `claude/great-sagan-6b17gi` (its nav-contrast
+  site change is now live via the Nov 28 Cursor batch; leftover on that
+  branch is mainly `BACKLOG.md` status notes). Other tools use their own
+  (`cursor/…`, `grok/…`). Only one tool works on the site at a time.
 - **Instagram columns went live** Oct 22, 2026, at 1:49 PM Eastern
   (`main` `e0ce474`, stylesheet `main.css?v=44`). Journal and Brotherhood
   were checked at laptop and phone width. The security policy is still
@@ -47,30 +44,26 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** polish batch on `cursor/ship-polish-batch-42d3`
-  (Nov 28, 2026). Needs the owner's "push to main" and one Netlify
-  deploy. Stylesheet goes to `main.css?v=46`. Includes:
+- **Waiting to go live:** nothing.
+- **Polish batch pushed to `main` on Nov 28, 2026, about 8:35 PM Eastern**
+  (`1c65147` from `cursor/ship-polish-batch-42d3`, owner's "push to main",
+  one Netlify deploy). Stylesheet is now `main.css?v=46`. What it shipped:
   - Philanthropy Taxi Bash + Habitat photos and Brotherhood gallery open
-    the existing full-screen photo viewer (prev/next, Esc, keyboard).
-  - Five heavy hero JPEGs recompressed (~40–45% smaller, same pixels):
-    Taxi Bash group + mobile crop, Auburn sign, House Pic Daytime,
-    alumni tailgate wide.
-  - Menu text over top photos: slightly darker strip behind the menu +
-    full white menu text (same approach as unpublished
-    `claude/great-sagan-6b17gi`, folded in so the two don't fight). Also
-    the narrow-phone logo-line letter-spacing tweak from that branch.
-  - Home hero: crest settles once; Rush button one soft shadow breath
-    (reduced-motion visitors see the final state only).
-  - Recruitment + History timeline (shared `.timeline`): Option B —
-    soft past fills, one solid active step, azure progress spine only,
-    scroll-triggered with smooth CSS easing (not the rejected Playfair /
-    accent-bar look). Gallery/news photo fills (items 1–2) are still
-    waiting on real photos.
+    the existing full-screen photo viewer.
+  - Five heavy hero JPEGs recompressed (~40–45% smaller, same pixels).
+  - Menu text over top photos: darker top veil + full white nav text
+    (Claude's unpublished nav fix folded in) and narrow-phone logo line.
+  - Home crest settle + one-shot Rush button breath (reduced-motion safe).
+  - Recruitment + History timeline Option B: soft past fills, one solid
+    active step, azure spine, scroll-triggered smooth CSS easing.
+  Gallery/news photo fills (items 1–2) still wait on real photos. Owner
+  should hard-refresh Home, Philanthropy, Recruitment, Brotherhood, and
+  About on a phone and a laptop; if Netlify shows "skipped", check credits
+  then Deploys → Trigger deploy → Deploy site.
 - **Polish pass pushed to `main` on Nov 13, 2026, about 9:20 PM Eastern**
   (`5ee7602`, owner's "push to main", one Netlify deploy). Found by looking
   at every page at phone, tablet and laptop width in light and dark mode.
-  The stylesheet on live `main` is `main.css?v=45`; the waiting polish
-  batch uses v46.
+  Stylesheet was `main.css?v=45` until the Nov 28 batch.
   The owner should check the Philanthropy photos on the live site, plus
   the Instagram posts and maps, which can't be loaded in Claude's cloud
   sessions. `AGENTS.md` now tells every tool to check for stretched photos.
@@ -187,9 +180,9 @@ descriptions and link previews; a content security policy (test mode on
 public pages); and many fixes to the `/admin` editor, which was retired
 soon after (see below).
 
-Versions on the live site: `main.css?v=45` on every page since the Nov 13
-polish pass (v44 came with the Instagram columns on Oct 22). Waiting
-branch `cursor/ship-polish-batch-42d3` uses v46.
+Versions on the live site: `main.css?v=46` on every page since the Nov 28
+polish batch (v45 was the Nov 13 polish; v44 came with the Instagram
+columns on Oct 22). The next stylesheet change needs 47.
 
 Testing: three rounds of independent checks before publishing (every page at
 320 to 1280px, light and dark, JavaScript off, print, large text, keyboard,
@@ -266,9 +259,8 @@ Not yet approved; ask the owner before doing these.
 - **Form stars:** the required-field stars (\*) on the Rush and Update Info
   forms are still dark orange. They pass contrast, so changing them is only
   a matter of looks. Owner's call.
-- **White menu text over top photos:** fixed on the waiting polish branch
-  (`cursor/ship-polish-batch-42d3`, Nov 28); still open on live `main`
-  until that batch is published. Found Oct 10.
+- **White menu text over top photos:** fixed and published Nov 28
+  (`1c65147`, stylesheet v46). Found Oct 10.
 - **Old reunion photo:** the photo from the removed reunion banner (in git
   history at `acd6ccf^:assets/images/dynamic/alumni-reunion-beer-hog.jpg`)
   shows a different venue. Drive has a "2024 Birmingham Alumni Reunion"
