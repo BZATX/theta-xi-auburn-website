@@ -268,6 +268,43 @@ document.addEventListener("DOMContentLoaded", () => {
     (scope || document).querySelectorAll(".reveal:not(.in)").forEach((el) => revealObserver.observe(el));
   observeReveals();
 
+  /* ---------------- Timeline progress (Option B) ----------------
+     Soft past fills + one solid active marker; azure spine grows to the
+     latest revealed step. Driven by .reveal.in on each .timeline-item
+     (scroll), not by calendar dates. Height eases via CSS --tl-progress. */
+  document.querySelectorAll(".timeline").forEach((tl) => {
+    let syncing = false;
+    const syncProgress = () => {
+      if (syncing) return;
+      syncing = true;
+      const items = [...tl.querySelectorAll(".timeline-item")];
+      items.forEach((el) => {
+        const shouldFill = el.classList.contains("in");
+        if (shouldFill && !el.classList.contains("tl-filled")) el.classList.add("tl-filled");
+        else if (!shouldFill && el.classList.contains("tl-filled")) el.classList.remove("tl-filled");
+      });
+      const filled = items.filter((el) => el.classList.contains("tl-filled"));
+      const nextActive = filled.length ? filled[filled.length - 1] : null;
+      items.forEach((el) => {
+        const on = el === nextActive;
+        if (on !== el.classList.contains("tl-active")) el.classList.toggle("tl-active", on);
+      });
+      if (!nextActive) {
+        tl.style.setProperty("--tl-progress", "0px");
+      } else {
+        // Marker center: item offsetTop + top offset (10px) + half of 14px dot
+        tl.style.setProperty("--tl-progress", `${nextActive.offsetTop + 17}px`);
+      }
+      syncing = false;
+    };
+    syncProgress();
+    const mo = new MutationObserver(syncProgress);
+    tl.querySelectorAll(".timeline-item").forEach((el) => {
+      mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+    window.addEventListener("resize", syncProgress, { passive: true });
+  });
+
   /* ---------------- Count-up stats ---------------- */
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const formatCount = (el, v) => {
@@ -688,6 +725,26 @@ document.addEventListener("DOMContentLoaded", () => {
     document.documentElement.classList.add("lightbox-open");
   }
 
+  /* Philanthropy (and any) photo-open buttons reuse the journal lightbox. */
+  const photoOpens = [...document.querySelectorAll(".photo-open[data-lightbox-set]")];
+  if (photoOpens.length) {
+    const bySet = {};
+    photoOpens.forEach((btn) => {
+      const set = btn.dataset.lightboxSet;
+      (bySet[set] || (bySet[set] = [])).push(btn);
+    });
+    photoOpens.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const set = btn.dataset.lightboxSet;
+        const group = bySet[set] || [btn];
+        const photos = group.map((b) => b.dataset.lightboxSrc).filter(Boolean);
+        const start = Math.max(0, group.indexOf(btn));
+        const ordered = photos.slice(start).concat(photos.slice(0, start));
+        openLightbox(ordered, btn.dataset.lightboxTitle || "", btn);
+      });
+    });
+  }
+
   /* Photo gallery. A photo with a caption gets empty alt text: the caption
      describes it, and screen readers would otherwise read it twice. */
   const galleryMount = document.querySelector("[data-gallery]");
@@ -704,12 +761,23 @@ document.addEventListener("DOMContentLoaded", () => {
       galleryMount.innerHTML = photos
         .map(
           (p, i) => `
-        <figure class="gallery-item reveal d${(i % 4) + 1}">
+        <figure class="gallery-item reveal d${(i % 4) + 1}" tabindex="0" role="button" aria-label="${esc(p.caption || "View chapter photo")}">
           <img src="${esc(resolveImg(src(p)))}" alt="${p.caption ? "" : "Chapter photo"}" loading="lazy">
           ${p.caption ? `<figcaption class="gallery-caption">${esc(p.caption)}</figcaption>` : ""}
         </figure>`
         )
         .join("");
+      const galleryPhotos = photos.map((p) => resolveImg(src(p)));
+      galleryMount.querySelectorAll(".gallery-item").forEach((fig, i) => {
+        const open = () => {
+          const ordered = galleryPhotos.slice(i).concat(galleryPhotos.slice(0, i));
+          openLightbox(ordered, photos[i].caption || "Brotherhood", fig);
+        };
+        fig.addEventListener("click", open);
+        fig.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
       observeReveals(galleryMount);
     });
   }

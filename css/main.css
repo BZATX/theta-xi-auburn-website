@@ -355,10 +355,15 @@ main { display: block; }
   letter-spacing: 0.3em;
   text-transform: uppercase;
   display: block;
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); /* legible over bright patches of the photo */
 }
 .navbar.scrolled .brand-sub { color: var(--text-mid); text-shadow: none; }
+/* Narrow phones: tighter letter spacing keeps "Beta Zeta · Auburn" on one
+   line beside the Rush button (it broke in two at 375px and under). Below
+   about 340px it may still wrap rather than push the buttons off screen. */
+@media (max-width: 389px) { .brand-text .brand-sub { letter-spacing: 0.18em; } }
+@media (max-width: 359px) { .brand-text .brand-sub { letter-spacing: 0.1em; } }
 
 .nav-links {
   display: flex;
@@ -376,7 +381,7 @@ main { display: block; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
+  color: #fff; /* full white: at 0.88 it fell under 4.5:1 over bright sky */
   padding: 0.6rem 0.95rem;
   border-radius: 6px;
   position: relative;
@@ -632,6 +637,18 @@ main { display: block; }
     radial-gradient(900px 500px at 50% 30%, rgba(2, 10, 24, 0.05), rgba(2, 10, 24, 0.4)),
     linear-gradient(180deg, rgba(2, 12, 28, 0.55) 0%, rgba(3, 20, 42, 0.45) 50%, rgba(5, 20, 42, 0.3) 100%);
 }
+/* Extra shade across the very top of the photo, behind the menu.
+   With it, the white menu text and the "Beta Zeta · Auburn" line reach
+   4.5:1 even where the photo is bright sky. It fades out just below the
+   menu, and follows the menu's height when the text size is larger. */
+.hero-veil::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--nav-height) + 4.5rem);
+  background: linear-gradient(180deg, rgba(2, 12, 28, 0.24), rgba(2, 12, 28, 0));
+  pointer-events: none;
+}
 
 .hero-content {
   width: min(880px, 92%);
@@ -641,6 +658,22 @@ main { display: block; }
   width: 92px;
   margin: 0 auto 1.6rem;
   filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+/* Home hero: crest settles once; primary Rush button soft one-shot breath */
+.hero .hero-crest {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: crestSettle 0.28s var(--ease-smooth) 0.12s forwards;
+}
+@keyframes crestSettle {
+  to { opacity: 1; transform: none; }
+}
+.hero .hero-actions .btn-primary {
+  animation: rushBreath 1.15s var(--ease-smooth) 0.55s 1;
+}
+@keyframes rushBreath {
+  0%, 100% { box-shadow: 0 10px 26px rgba(178, 57, 9, 0.32); }
+  45% { box-shadow: 0 16px 38px rgba(178, 57, 9, 0.48); }
 }
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 4.4rem);
@@ -1342,12 +1375,17 @@ html.lightbox-open { overflow: hidden; }
   .lightbox-next { right: 1rem; }
 }
 
-/* Timeline (history) */
+/* Timeline (Recruitment + History): Option B — soft past fills, one solid
+   active step, azure progress spine. Fill is scroll-triggered via .reveal.in
+   → .tl-filled / .tl-active in js/main.js; spine height uses --tl-progress. */
 .timeline {
   position: relative;
   margin-top: 2rem;
   padding-left: 2.2rem;
+  --tl-progress: 0px;
+  --tl-dot-dur: 0.45s;
 }
+/* Soft azure track under the growing spine */
 .timeline::before {
   content: "";
   position: absolute;
@@ -1355,22 +1393,53 @@ html.lightbox-open { overflow: hidden; }
   top: 6px;
   bottom: 6px;
   width: 2px;
-  background: linear-gradient(180deg, var(--azure), var(--orange-bright));
+  background: rgba(0, 114, 206, 0.12);
   border-radius: 2px;
 }
-.timeline-item { position: relative; padding-bottom: 2.4rem; }
+/* Growing azure progress (silky height transition; no orange) */
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 2px;
+  height: var(--tl-progress);
+  max-height: calc(100% - 12px);
+  background: var(--azure);
+  border-radius: 2px;
+  opacity: 0.85;
+  transition: height 0.55s var(--ease-smooth);
+  pointer-events: none;
+  z-index: 0;
+}
+.timeline-item { position: relative; padding-bottom: 2.4rem; z-index: 1; }
 .timeline-item:last-child { padding-bottom: 0; }
+/* Hollow rings until a step reveals; past = soft fill; latest = solid */
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -2.2rem;
-  top: 8px;
-  width: 18px;
-  height: 18px;
+  left: calc(-2.2rem + 2px);
+  top: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #fff;
-  border: 3px solid var(--azure);
-  box-shadow: 0 0 0 5px rgba(0, 114, 206, 0.14);
+  background: transparent;
+  border: 2px solid rgba(0, 114, 206, 0.35);
+  box-shadow: none;
+  transition:
+    background var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay, 0s),
+    border-color var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay, 0s),
+    box-shadow var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay, 0s);
+}
+.timeline-item.tl-filled::before {
+  background: rgba(0, 114, 206, 0.55);
+  border-color: rgba(0, 114, 206, 0.7);
+  box-shadow: none;
+}
+.timeline-item.tl-filled.tl-active::before {
+  background: var(--azure);
+  border-color: var(--azure);
+  box-shadow: 0 0 0 3px rgba(0, 114, 206, 0.14);
 }
 .timeline-year {
   font-family: var(--font-ui);
@@ -1408,6 +1477,29 @@ html.lightbox-open { overflow: hidden; }
   transition: transform 0.8s var(--ease-smooth);
 }
 .gallery-item:hover img { transform: scale(1.07); }
+/* Clickable philanthropy photos and Brotherhood gallery figures */
+.photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: var(--radius-lg);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.photo-open:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 3px;
+}
+.gallery-item[role="button"] { cursor: zoom-in; }
+.gallery-item[role="button"]:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 3px;
+}
 /* Always shown (like the photo captions beside the text), so phone and
    keyboard users see it too; it used to appear only on mouse hover */
 .gallery-item .gallery-caption {
@@ -1837,6 +1929,14 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   }
   .reveal { opacity: 1; translate: none; }
   .hero-bg { animation: none; } /* top photos stay still */
+  /* Crest and Rush breath: final settled state only */
+  .hero .hero-crest { opacity: 1; transform: none; animation: none; }
+  .hero .hero-actions .btn-primary { animation: none; }
+  .timeline-item::before,
+  .timeline::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 /* ============================================================
@@ -2170,6 +2270,20 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .form-status.success { color: #b6f0c2; background: rgba(30, 94, 32, 0.35); border-color: rgba(60, 160, 90, 0.45); }
   .form-status.error { color: #ffc4c4; background: rgba(120, 30, 30, 0.35); border-color: rgba(220, 100, 100, 0.45); }
 
+  /* Timeline Option B on dark: soft track, soft past fills, solid active */
+  .timeline::before { background: rgba(111, 178, 238, 0.18); }
+  .timeline::after { background: var(--azure-soft); }
+  .timeline-item::before { border-color: rgba(111, 178, 238, 0.45); }
+  .timeline-item.tl-filled::before {
+    background: rgba(111, 178, 238, 0.45);
+    border-color: rgba(111, 178, 238, 0.65);
+  }
+  .timeline-item.tl-filled.tl-active::before {
+    background: var(--azure-soft);
+    border-color: var(--azure-soft);
+    box-shadow: 0 0 0 3px rgba(111, 178, 238, 0.18);
+  }
+
   /* Back-to-top button lifts off the dark background */
   .to-top { background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); }
   .to-top:hover { background: rgba(255, 255, 255, 0.16); }
@@ -2191,9 +2305,10 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .dropdown-panel a::before,
   .mobile-drawer .drawer-group > a:not(.btn)::before,
   .mobile-drawer .drawer-group > a.active::before { forced-color-adjust: none; background: Highlight; }
-  /* Checklist ticks and the History timeline line */
+  /* Checklist ticks and the History timeline track + progress */
   .check-list li::before,
-  .timeline::before { forced-color-adjust: none; background: CanvasText; }
+  .timeline::before,
+  .timeline::after { forced-color-adjust: none; background: CanvasText; }
   /* Stat dividers are the stats box showing through 1px gaps between cells */
   .stats-grid,
   .stats-strip .stats-grid { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }
