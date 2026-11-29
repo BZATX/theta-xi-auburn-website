@@ -1,6 +1,6 @@
 # Website handoff: current state
 
-**Last updated: Nov 28, 2026, about 9:10 PM Eastern.** Update this file at the
+**Last updated: Nov 28, 2026, about 9:25 PM Eastern.** Update this file at the
 end of any work session that changes what's live, what's waiting, or
 what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
 
@@ -17,16 +17,12 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Nov 28 polish batch (next item) is the latest publish.
-  Stylesheet is `main.css?v=46`. Before that: Nov 13 polish pass (`5ee7602`),
-  then the Oct 23 security review fixes and privacy wording on Oct 24
-  (`a8109e9`, `02a6269`, `d4b7468`, plus Cursor's `AGENTS.md` note
-  `3b914f4`). The owner should check that the Privacy page's "Who Can See
-  It" section mentions the AI assistant. Before that: `2ff53ec` (Oct 23)
-  set Active Brothers to 39, `b82651b` (Oct 22) swapped the Instagram list,
-  and `e0ce474` (Oct 22) stacked Instagram in two columns. Later commits on
-  `main` that only change docs should carry `[skip netlify]`, so they don't
-  publish anything or use credits.
+- **Live site:** the Nov 28 timeline spine fix is the latest publish.
+  Stylesheet is `main.css?v=48`. Before that: Nov 28 polish batch
+  (`1c65147`, v46), Nov 13 polish (`5ee7602`), then Oct 24 security/privacy
+  (`a8109e9`, `02a6269`, `d4b7468`, plus `3b914f4`). Later commits on `main`
+  that only change docs should carry `[skip netlify]`, so they don't publish
+  anything or use credits.
 - **Branches:** Netlify's production branch is `main`, and since Oct 21
   GitHub's default branch is `main` too. A GitHub ruleset, "Protect Main"
   (added Oct 21), stops anyone deleting `main` or force-pushing to it;
@@ -44,17 +40,17 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** timeline spine full-cover fix on
-  `cursor/timeline-spine-full-42d3` (Nov 28). Soft track + progress are
-  real DOM nodes (`.timeline-track` / `.timeline-progress`); when every
-  step is filled, progress uses the same `top`/`bottom` box as the track
-  (`getBoundingClientRect` bottoms match, Δ=0). Stylesheet **v48**. Needs
-  the owner's "push to main". Proof:
-  `media/ship-polish-batch/timeline-spine-fix/proof-v3-*-ANNOTATED.png`
-  and `proof-v3-measurements.json`.
+- **Waiting to go live:** nothing.
+- **Timeline spine fix pushed to `main` on Nov 28, 2026, about 9:25 PM Eastern**
+  (`e61f0c9` from `cursor/timeline-spine-full-42d3`, owner's "push to main",
+  one Netlify deploy). Stylesheet is now `main.css?v=48`. Soft track +
+  progress are real DOM nodes; when every step is filled, dark progress
+  matches the soft track bottom (no light stub under the last marker).
+  Owner should hard-refresh Recruitment and History.
 - **Polish batch pushed to `main` on Nov 28, 2026, about 8:35 PM Eastern**
   (`1c65147` from `cursor/ship-polish-batch-42d3`, owner's "push to main",
-  one Netlify deploy). Stylesheet is now `main.css?v=46`. What it shipped:
+  one Netlify deploy). Stylesheet went to `main.css?v=46` (later bumped to
+  v48 by the spine fix). What it shipped:
   - Philanthropy Taxi Bash + Habitat photos and Brotherhood gallery open
     the existing full-screen photo viewer.
   - Five heavy hero JPEGs recompressed (~40–45% smaller, same pixels).
@@ -187,9 +183,10 @@ descriptions and link previews; a content security policy (test mode on
 public pages); and many fixes to the `/admin` editor, which was retired
 soon after (see below).
 
-Versions on the live site: `main.css?v=46` on every page since the Nov 28
-polish batch (v45 was the Nov 13 polish; v44 came with the Instagram
-columns on Oct 22). The next stylesheet change needs 47.
+Versions on the live site: `main.css?v=48` on every page since the Nov 28
+timeline spine fix (v46 was the earlier Nov 28 polish; v45 the Nov 13
+polish; v44 the Instagram columns on Oct 22). The next stylesheet change
+needs 49.
 
 Testing: three rounds of independent checks before publishing (every page at
 320 to 1280px, light and dark, JavaScript off, print, large text, keyboard,
