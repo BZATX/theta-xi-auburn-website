@@ -289,11 +289,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const on = el === nextActive;
         if (on !== el.classList.contains("tl-active")) el.classList.toggle("tl-active", on);
       });
+      const complete = !!nextActive && filled.length === items.length;
+      tl.classList.toggle("tl-complete", complete);
       if (!nextActive) {
         tl.style.setProperty("--tl-progress", "0px");
-      } else if (filled.length === items.length) {
-        // All steps revealed: match the soft track (::before is top 6px / bottom 6px)
-        tl.style.setProperty("--tl-progress", `${Math.max(0, tl.offsetHeight - 12)}px`);
+      } else if (complete) {
+        // CSS .tl-complete pins ::after with top/bottom like ::before.
+        // Also set --tl-progress to the measured track length so a mid-scroll
+        // height can ease toward full before the class takes over.
+        const track = getComputedStyle(tl, "::before");
+        const trackH = parseFloat(track.height);
+        const full = Number.isFinite(trackH) && trackH > 0
+          ? trackH
+          : Math.max(0, tl.clientHeight - 12);
+        tl.style.setProperty("--tl-progress", `${full}px`);
       } else {
         // Mid-scroll: grow to the center of the latest filled marker
         tl.style.setProperty("--tl-progress", `${nextActive.offsetTop + 17}px`);

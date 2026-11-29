@@ -1408,9 +1408,18 @@ html.lightbox-open { overflow: hidden; }
   background: var(--azure);
   border-radius: 2px;
   opacity: 0.85;
-  transition: height 0.55s var(--ease-smooth);
+  transition: height 0.55s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
   pointer-events: none;
   z-index: 0;
+}
+/* All steps filled: pin to the soft track's exact box (top/bottom 6px),
+   so no light stub can remain below the last marker. */
+.timeline.tl-complete::after {
+  top: 6px;
+  bottom: 6px;
+  height: auto;
+  max-height: none;
+  opacity: 1;
 }
 .timeline-item { position: relative; padding-bottom: 2.4rem; z-index: 1; }
 .timeline-item:last-child { padding-bottom: 0; }
@@ -1937,6 +1946,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
+  .timeline.tl-complete::after { transition: none; }
 }
 
 /* ============================================================

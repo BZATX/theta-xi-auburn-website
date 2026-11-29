@@ -1,6 +1,6 @@
 # Website handoff: current state
 
-**Last updated: Nov 28, 2026, about 8:45 PM Eastern.** Update this file at the
+**Last updated: Nov 28, 2026, about 9:05 PM Eastern.** Update this file at the
 end of any work session that changes what's live, what's waiting, or
 what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
 
@@ -44,12 +44,12 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** tiny timeline spine fix on
-  `cursor/timeline-spine-full-42d3` (Nov 28). When every rush/history step
-  is revealed, the azure progress bar now matches the full soft track
-  (it used to stop at the last marker's center). JS-only; no stylesheet
-  bump. Needs the owner's "push to main". Proof:
-  `/cursor/stores/…/media/ship-polish-batch/timeline-spine-fix/`.
+- **Waiting to go live:** timeline spine full-cover fix on
+  `cursor/timeline-spine-full-42d3` (Nov 28). When every step is filled,
+  `.tl-complete` pins the dark progress with the same `top`/`bottom` as
+  the soft track (no light stub under Year-Round). Stylesheet **v47**.
+  Needs the owner's "push to main". Proof:
+  `media/ship-polish-batch/timeline-spine-fix/proof-v2-*-tip-*.png`.
 - **Polish batch pushed to `main` on Nov 28, 2026, about 8:35 PM Eastern**
   (`1c65147` from `cursor/ship-polish-batch-42d3`, owner's "push to main",
   one Netlify deploy). Stylesheet is now `main.css?v=46`. What it shipped:
