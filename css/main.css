@@ -1381,6 +1381,145 @@ html.lightbox-open { overflow: hidden; }
 }
 .timeline-item h3 { margin: 0.3rem 0 0.5rem; font-size: 1.25rem; }
 
+/* ============================================================
+   TEMP mockups — timeline v2 (A/B/C). Quieter than Playfair +
+   left accent bars. Year labels stay Inter. Not for main yet.
+   ============================================================ */
+.timeline[class*="timeline--v2"] {
+  --tl-progress: 0px;
+  --tl-dot-dur: 0.45s;
+}
+.timeline[class*="timeline--v2"] .timeline-item {
+  --reveal-delay: 0.12s;
+}
+.timeline[class*="timeline--v2"] .timeline-item:nth-child(1) { --reveal-delay: 0.08s; }
+.timeline[class*="timeline--v2"] .timeline-item:nth-child(2) { --reveal-delay: 0.28s; }
+.timeline[class*="timeline--v2"] .timeline-item:nth-child(3) { --reveal-delay: 0.48s; }
+.timeline[class*="timeline--v2"] .timeline-item:nth-child(4) { --reveal-delay: 0.68s; }
+
+/* Shared: quieter hollow rings until .in fills them */
+.timeline[class*="timeline--v2"] .timeline-item::before {
+  background: transparent;
+  border: 2.5px solid rgba(0, 114, 206, 0.45);
+  box-shadow: none;
+  transition:
+    background var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay),
+    border-color var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay),
+    box-shadow var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay),
+    transform var(--tl-dot-dur) var(--ease-smooth) var(--reveal-delay);
+}
+
+/* --- A: Ben — dots fill + spine grows top→bottom --- */
+.timeline--v2a::before {
+  background: rgba(0, 114, 206, 0.16);
+}
+.timeline--v2a::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 2px;
+  height: var(--tl-progress);
+  max-height: calc(100% - 12px);
+  background: linear-gradient(180deg, var(--azure), var(--orange-bright));
+  border-radius: 2px;
+  transition: height 0.55s var(--ease-smooth);
+  pointer-events: none;
+}
+.timeline--v2a .timeline-item.tl-filled::before {
+  background: var(--azure);
+  border-color: var(--azure);
+  box-shadow: 0 0 0 4px rgba(0, 114, 206, 0.12);
+}
+
+/* --- B: soft spine + single active fill (quieter suggestion) --- */
+.timeline--v2b::before {
+  background: rgba(0, 114, 206, 0.12);
+}
+.timeline--v2b::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  width: 2px;
+  height: var(--tl-progress);
+  max-height: calc(100% - 12px);
+  background: var(--azure);
+  border-radius: 2px;
+  opacity: 0.85;
+  transition: height 0.55s var(--ease-smooth);
+  pointer-events: none;
+}
+.timeline--v2b .timeline-item::before {
+  width: 14px;
+  height: 14px;
+  left: calc(-2.2rem + 2px);
+  top: 10px;
+  border-width: 2px;
+  border-color: rgba(0, 114, 206, 0.35);
+}
+/* Past steps: soft fill (readable on light glass) */
+.timeline--v2b .timeline-item.tl-filled::before {
+  background: rgba(0, 114, 206, 0.55);
+  border-color: rgba(0, 114, 206, 0.7);
+  box-shadow: none;
+}
+/* Latest filled step: one solid active */
+.timeline--v2b .timeline-item.tl-filled.tl-active::before {
+  background: var(--azure);
+  border-color: var(--azure);
+  box-shadow: 0 0 0 3px rgba(0, 114, 206, 0.14);
+}
+
+/* --- C: minimal — fill dots only, spine stays as today --- */
+.timeline--v2c::before {
+  /* keep the live azure→orange spine; no growing overlay */
+}
+.timeline--v2c .timeline-item::before {
+  width: 14px;
+  height: 14px;
+  left: calc(-2.2rem + 2px);
+  top: 10px;
+  border-width: 2px;
+  border-color: rgba(0, 114, 206, 0.4);
+}
+.timeline--v2c .timeline-item.tl-filled::before {
+  background: var(--azure);
+  border-color: var(--azure);
+  box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .timeline[class*="timeline--v2"] .timeline-item::before {
+    border-color: rgba(111, 178, 238, 0.45);
+  }
+  .timeline--v2a::before,
+  .timeline--v2b::before { background: rgba(111, 178, 238, 0.18); }
+  .timeline--v2a .timeline-item.tl-filled::before,
+  .timeline--v2b .timeline-item.tl-filled.tl-active::before,
+  .timeline--v2c .timeline-item.tl-filled::before {
+    background: var(--azure-soft);
+    border-color: var(--azure-soft);
+  }
+  .timeline--v2b .timeline-item.tl-filled::before {
+    background: rgba(111, 178, 238, 0.45);
+    border-color: rgba(111, 178, 238, 0.65);
+  }
+  .timeline--v2b::after { background: var(--azure-soft); }
+  .timeline--v2a::after {
+    background: linear-gradient(180deg, var(--azure-soft), var(--orange-soft));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline[class*="timeline--v2"] .timeline-item::before,
+  .timeline--v2a::after,
+  .timeline--v2b::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
 /* Gallery */
 .gallery-grid {
   display: grid;

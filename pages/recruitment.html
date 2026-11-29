@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://www.auburnthetaxi.com/pages/recruitment.html">
   <link rel="preload" as="image" href="../assets/images/backgrounds/jordan-hare-dusk.jpg" media="not all and (max-width: 640px)" fetchpriority="high">
   <link rel="preload" as="image" href="../assets/images/backgrounds/jordan-hare-dusk-1200.jpg" media="(max-width: 640px)" fetchpriority="high">
-  <link rel="stylesheet" href="../css/main.css?v=45">
+  <link rel="stylesheet" href="../css/main.css?v=46-tl-mock">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -115,26 +115,27 @@
             </ul>
             <p style="margin-top:1.2rem; font-size:0.9rem;">Dates and details are set by Auburn IFC each year. Confirm the current calendar at <a href="https://studentaffairs.auburn.edu/greek/community/ifc/join-ifc.php" target="_blank" rel="noopener" class="text-link">Auburn IFC's Join page</a>.</p>
           </div>
-          <div class="split-copy reveal d2">
-            <span class="eyebrow">The Calendar</span>
-            <h2 class="section-title">A Year of Rush</h2>
-            <div class="timeline">
-              <div class="timeline-item">
+          <div class="split-copy">
+            <span class="eyebrow reveal">The Calendar</span>
+            <h2 class="section-title reveal d1">A Year of Rush</h2>
+            <!-- TEMP mockup: ?tl=a|b|c switches quieter timeline options (default a). Not for main. -->
+            <div class="timeline timeline--v2a" data-tl-mock>
+              <div class="timeline-item reveal">
                 <span class="timeline-year">May</span>
                 <h3>Registration Opens</h3>
                 <p>IFC recruitment registration opens May 1 on ChapterBuilder. Sign up early. It puts you on every chapter's radar.</p>
               </div>
-              <div class="timeline-item">
+              <div class="timeline-item reveal">
                 <span class="timeline-year">Summer</span>
                 <h3>Summer Rush</h3>
                 <p>The primary season. Chapters host relaxed events all summer so potential new members and brothers have real time to get to know each other. Most men who join Beta Zeta join this way.</p>
               </div>
-              <div class="timeline-item">
+              <div class="timeline-item reveal">
                 <span class="timeline-year">Fall</span>
                 <h3>Formal Recruitment Week</h3>
                 <p>Early in the fall semester, IFC hosts events like Rec Day, Open House, and Kickoff where you can meet every fraternity, with formal recruitment typically in the first week of classes.</p>
               </div>
-              <div class="timeline-item">
+              <div class="timeline-item reveal">
                 <span class="timeline-year">Year-Round</span>
                 <h3>Open Bidding</h3>
                 <p>Chapters can extend bids outside the formal periods through continuous open bidding, which is why rush at Beta Zeta never really closes. Reach out whenever you're ready.</p>
@@ -330,5 +331,48 @@
   </div>
   <script src="../js/layout.js"></script>
   <script src="../js/main.js"></script>
+  <!-- TEMP timeline mockup helper (branch only). Remove before production. -->
+  <script>
+  (function () {
+    var tl = document.querySelector("[data-tl-mock]");
+    if (!tl) return;
+    var q = new URLSearchParams(location.search).get("tl");
+    var variant = (q === "b" || q === "c") ? q : "a";
+    tl.classList.remove("timeline--v2a", "timeline--v2b", "timeline--v2c");
+    tl.classList.add("timeline--v2" + variant);
+
+    function syncProgress() {
+      var items = Array.prototype.slice.call(tl.querySelectorAll(".timeline-item"));
+      /* Fill tracks reveal (.in) unless a mock overrides with data-tl-fill-lock */
+      if (!tl.hasAttribute("data-tl-fill-lock")) {
+        items.forEach(function (el) {
+          if (el.classList.contains("in")) el.classList.add("tl-filled");
+          else el.classList.remove("tl-filled");
+        });
+      }
+      var filled = items.filter(function (el) { return el.classList.contains("tl-filled"); });
+      var nextActive = filled.length ? filled[filled.length - 1] : null;
+      items.forEach(function (el) {
+        if (el === nextActive) {
+          if (!el.classList.contains("tl-active")) el.classList.add("tl-active");
+        } else if (el.classList.contains("tl-active")) {
+          el.classList.remove("tl-active");
+        }
+      });
+      if (!nextActive) {
+        tl.style.setProperty("--tl-progress", "0px");
+        return;
+      }
+      var y = nextActive.offsetTop + 8 + 9; /* center of marker */
+      tl.style.setProperty("--tl-progress", y + "px");
+    }
+
+    syncProgress();
+    var mo = new MutationObserver(function () { syncProgress(); });
+    tl.querySelectorAll(".timeline-item").forEach(function (el) {
+      mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+  })();
+  </script>
 </body>
 </html>
