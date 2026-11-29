@@ -1376,50 +1376,45 @@ html.lightbox-open { overflow: hidden; }
 }
 
 /* Timeline (Recruitment + History): Option B — soft past fills, one solid
-   active step, azure progress spine. Fill is scroll-triggered via .reveal.in
-   → .tl-filled / .tl-active in js/main.js; spine height uses --tl-progress. */
+   active step, azure progress spine. Track + progress are real elements
+   (.timeline-track / .timeline-progress), injected by js/main.js, so bottoms
+   can be measured with getBoundingClientRect (pseudos could not). */
 .timeline {
   position: relative;
   margin-top: 2rem;
   padding-left: 2.2rem;
-  --tl-progress: 0px;
   --tl-dot-dur: 0.45s;
 }
-/* Soft azure track under the growing spine */
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 8px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: rgba(0, 114, 206, 0.12);
-  border-radius: 2px;
-}
-/* Growing azure progress (silky height transition; no orange) */
-.timeline::after {
-  content: "";
+.timeline-track,
+.timeline-progress {
   position: absolute;
   left: 8px;
   top: 6px;
   width: 2px;
-  height: var(--tl-progress);
-  max-height: calc(100% - 12px);
-  background: var(--azure);
   border-radius: 2px;
-  opacity: 0.85;
-  transition: height 0.55s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
   pointer-events: none;
   z-index: 0;
 }
-/* All steps filled: pin to the soft track's exact box (top/bottom 6px),
-   so no light stub can remain below the last marker. */
-.timeline.tl-complete::after {
+/* Soft azure track — full spine */
+.timeline-track {
+  bottom: 6px;
+  background: rgba(0, 114, 206, 0.12);
+}
+/* Growing azure progress (silky height; no orange) */
+.timeline-progress {
+  height: 0;
+  background: var(--azure);
+  opacity: 0.85;
+  transition: height 0.55s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
+}
+/* All steps filled: same box as the soft track (top + bottom), height auto.
+   transition:none so height:auto is not stuck mid-animation. */
+.timeline.tl-complete .timeline-progress {
   top: 6px;
   bottom: 6px;
-  height: auto;
-  max-height: none;
+  height: auto !important;
   opacity: 1;
+  transition: none;
 }
 .timeline-item { position: relative; padding-bottom: 2.4rem; z-index: 1; }
 .timeline-item:last-child { padding-bottom: 0; }
@@ -1942,11 +1937,11 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .hero .hero-crest { opacity: 1; transform: none; animation: none; }
   .hero .hero-actions .btn-primary { animation: none; }
   .timeline-item::before,
-  .timeline::after {
+  .timeline-progress {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .timeline.tl-complete::after { transition: none; }
+  .timeline.tl-complete .timeline-progress { transition: none; }
 }
 
 /* ============================================================
@@ -2281,8 +2276,8 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .form-status.error { color: #ffc4c4; background: rgba(120, 30, 30, 0.35); border-color: rgba(220, 100, 100, 0.45); }
 
   /* Timeline Option B on dark: soft track, soft past fills, solid active */
-  .timeline::before { background: rgba(111, 178, 238, 0.18); }
-  .timeline::after { background: var(--azure-soft); }
+  .timeline-track { background: rgba(111, 178, 238, 0.18); }
+  .timeline-progress { background: var(--azure-soft); }
   .timeline-item::before { border-color: rgba(111, 178, 238, 0.45); }
   .timeline-item.tl-filled::before {
     background: rgba(111, 178, 238, 0.45);
@@ -2317,8 +2312,8 @@ textarea.form-control { min-height: 130px; resize: vertical; }
   .mobile-drawer .drawer-group > a.active::before { forced-color-adjust: none; background: Highlight; }
   /* Checklist ticks and the History timeline track + progress */
   .check-list li::before,
-  .timeline::before,
-  .timeline::after { forced-color-adjust: none; background: CanvasText; }
+  .timeline-track,
+  .timeline-progress { forced-color-adjust: none; background: CanvasText; }
   /* Stat dividers are the stats box showing through 1px gaps between cells */
   .stats-grid,
   .stats-strip .stats-grid { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; }

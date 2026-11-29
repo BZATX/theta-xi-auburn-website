@@ -269,15 +269,31 @@ document.addEventListener("DOMContentLoaded", () => {
   observeReveals();
 
   /* ---------------- Timeline progress (Option B) ----------------
-     Soft past fills + one solid active marker; azure spine grows to the
-     latest revealed step. Driven by .reveal.in on each .timeline-item
-     (scroll), not by calendar dates. Height eases via CSS --tl-progress. */
+     Soft past fills + one solid active marker; azure spine grows with
+     scroll (.reveal.in). Track/progress are real DOM nodes so bottoms
+     are measurable. When every step is filled, progress uses the same
+     top/bottom box as the track (no light stub under the last marker). */
   document.querySelectorAll(".timeline").forEach((tl) => {
+    let track = tl.querySelector(":scope > .timeline-track");
+    let bar = tl.querySelector(":scope > .timeline-progress");
+    if (!track) {
+      track = document.createElement("div");
+      track.className = "timeline-track";
+      track.setAttribute("aria-hidden", "true");
+      tl.insertBefore(track, tl.firstChild);
+    }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "timeline-progress";
+      bar.setAttribute("aria-hidden", "true");
+      tl.insertBefore(bar, track.nextSibling);
+    }
+
     let syncing = false;
     const syncProgress = () => {
       if (syncing) return;
       syncing = true;
-      const items = [...tl.querySelectorAll(".timeline-item")];
+      const items = [...tl.querySelectorAll(":scope > .timeline-item")];
       items.forEach((el) => {
         const shouldFill = el.classList.contains("in");
         if (shouldFill && !el.classList.contains("tl-filled")) el.classList.add("tl-filled");
@@ -291,27 +307,27 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       const complete = !!nextActive && filled.length === items.length;
       tl.classList.toggle("tl-complete", complete);
+
       if (!nextActive) {
-        tl.style.setProperty("--tl-progress", "0px");
+        bar.style.top = "6px";
+        bar.style.bottom = "";
+        bar.style.height = "0px";
       } else if (complete) {
-        // CSS .tl-complete pins ::after with top/bottom like ::before.
-        // Also set --tl-progress to the measured track length so a mid-scroll
-        // height can ease toward full before the class takes over.
-        const track = getComputedStyle(tl, "::before");
-        const trackH = parseFloat(track.height);
-        const full = Number.isFinite(trackH) && trackH > 0
-          ? trackH
-          : Math.max(0, tl.clientHeight - 12);
-        tl.style.setProperty("--tl-progress", `${full}px`);
+        // Match the soft track's box exactly (same top/bottom insets).
+        bar.style.top = "6px";
+        bar.style.bottom = "6px";
+        bar.style.height = "auto";
       } else {
+        bar.style.top = "6px";
+        bar.style.bottom = "";
         // Mid-scroll: grow to the center of the latest filled marker
-        tl.style.setProperty("--tl-progress", `${nextActive.offsetTop + 17}px`);
+        bar.style.height = `${nextActive.offsetTop + 17}px`;
       }
       syncing = false;
     };
     syncProgress();
     const mo = new MutationObserver(syncProgress);
-    tl.querySelectorAll(".timeline-item").forEach((el) => {
+    tl.querySelectorAll(":scope > .timeline-item").forEach((el) => {
       mo.observe(el, { attributes: true, attributeFilter: ["class"] });
     });
     window.addEventListener("resize", syncProgress, { passive: true });
