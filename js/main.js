@@ -291,8 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       if (!nextActive) {
         tl.style.setProperty("--tl-progress", "0px");
+      } else if (filled.length === items.length) {
+        // All steps revealed: match the soft track (::before is top 6px / bottom 6px)
+        tl.style.setProperty("--tl-progress", `${Math.max(0, tl.offsetHeight - 12)}px`);
       } else {
-        // Marker center: item offsetTop + top offset (10px) + half of 14px dot
+        // Mid-scroll: grow to the center of the latest filled marker
         tl.style.setProperty("--tl-progress", `${nextActive.offsetTop + 17}px`);
       }
       syncing = false;
