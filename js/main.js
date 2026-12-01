@@ -235,9 +235,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     li.addEventListener("focusout", (e) => {
       if (li.contains(e.relatedTarget)) return;
-      let hovered = false;
-      try { hovered = li.matches(":hover") && !window.matchMedia("(hover: none)").matches; } catch (err) { /* old browser */ }
-      if (!hovered) setOpen(false);
+      // Wait one frame so Tab can land on a panel link. Closing in the same
+      // turn (especially when relatedTarget is null) made a fast Tab skip the
+      // menu and land on Scholarships.
+      requestAnimationFrame(() => {
+        if (li.contains(document.activeElement)) return;
+        let hovered = false;
+        try { hovered = li.matches(":hover") && !window.matchMedia("(hover: none)").matches; } catch (err) { /* old browser */ }
+        if (!hovered) setOpen(false);
+      });
     });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || !isOpen()) return;

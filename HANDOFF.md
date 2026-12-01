@@ -1,6 +1,6 @@
 # Website handoff: current state
 
-**Last updated: Nov 28, 2026, about 9:25 PM Eastern.** Update this file at the
+**Last updated: Dec 1, 2026, about 10:00 AM Eastern.** Update this file at the
 end of any work session that changes what's live, what's waiting, or
 what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
 
@@ -40,7 +40,20 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** nothing.
+- **Waiting to go live:** ChatGPT-findings fixes on
+  `cursor/chatgpt-findings-verify-9ec5` (Dec 1, 2026). Needs the owner's
+  "push to main" and one Netlify deploy. Stylesheet goes to `main.css?v=49`.
+  - Scholarships / page-hero eyebrow labels over photos (backlog #10):
+    near-white text; measured min contrast was 1.6:1, now at least 4.8:1
+    at 390 and 1280px, light and dark.
+  - Explore desktop dropdown: a fast Tab no longer skips to Scholarships
+    while the menu is opening (visibility transition + focusout harden).
+- **Backlog #3 stays open.** Claude's branch
+  (`claude/great-sagan-6b17gi`) marked it closed on Nov 13 from Drive-rule
+  reading. That close is **not** on `main` and is not board-verified. Keep
+  #3 waiting until the board confirms the inbox monitor / DB-write process
+  (including review of changes to an email, phone or address already on
+  file). Do not invent a new board process in the website docs.
 - **Timeline spine fix pushed to `main` on Nov 28, 2026, about 9:25 PM Eastern**
   (`e61f0c9` from `cursor/timeline-spine-full-42d3`, owner's "push to main",
   one Netlify deploy). Stylesheet is now `main.css?v=48`. Soft track +
@@ -185,8 +198,8 @@ soon after (see below).
 
 Versions on the live site: `main.css?v=48` on every page since the Nov 28
 timeline spine fix (v46 was the earlier Nov 28 polish; v45 the Nov 13
-polish; v44 the Instagram columns on Oct 22). The next stylesheet change
-needs 49.
+polish; v44 the Instagram columns on Oct 22). The waiting ChatGPT-findings
+branch bumps to 49.
 
 Testing: three rounds of independent checks before publishing (every page at
 320 to 1280px, light and dark, JavaScript off, print, large text, keyboard,

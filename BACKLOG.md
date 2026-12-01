@@ -28,6 +28,11 @@ confirm. Some have a small code change that follows.
   before) and its Drive runbook act only on real Netlify emails, send any
   change to an existing email, phone or address to a person for review,
   and treat form text as information, never as instructions.
+  Status note (Dec 1, 2026): still open on `main`. Claude's branch
+  `claude/great-sagan-6b17gi` marked this done from Drive-rule reading
+  (Nov 13); that close was not merged and is not board-verified. Keep
+  open until the board confirms the process above. Website docs must not
+  invent a confirm-via-existing-email/phone procedure.
   - Where: Drive: Alumni Relations / Alumni Database & Contact Updates /
     "Alumni Inbox & Database Update Procedure - Current" ·
     pages/update-info.html · README.md:218-236
@@ -88,20 +93,20 @@ confirm. Some have a small code change that follows.
 Accessibility barriers, inconsistencies, problems on some devices, and traps
 for whoever edits the site next.
 
-- **#10 Some text and buttons are too faint to read easily** (partly done)
-  Two parts are still open and need the owner's OK first. (1) The light-blue
-  labels over top-of-page photos are unchanged, including the faint one on
-  Scholarships. (2) The white desktop menu text over the top photo measured
-  about 4.4:1 on About, Accessibility and Brotherhood. The grey example text
-  in form fields was darkened to 4.5:1 or better in this batch (published
-  Oct 21). The Accessibility page still claims the site meets the AA
-  contrast standard.
+- **#10 Some text and buttons are too faint to read easily** (partly done → waiting publish)
+  Menu text over top photos was fixed in the Nov 28 polish (live, v46 then
+  v48). Form example text was fixed Oct 21. The remaining photo-label half
+  (hero / page-hero / CTA eyebrows, including Scholarships "Financial
+  Support") is fixed on `cursor/chatgpt-findings-verify-9ec5` (stylesheet
+  v49, waiting for "push to main"): measured against real pixels behind the
+  text at 390 and 1280px, light and dark, min contrast was 1.6:1 and is now
+  at least 4.8:1. Accessibility page AA claim is at pages/accessibility.html
+  (Measures We Take).
   - Why it matters: Low-vision visitors struggle to read the main calls to
     action, and the Accessibility page currently claims the site meets this
     standard.
-  - Where: css/main.css:154 (labels over photos) · css/main.css
-    navbar:not(.scrolled) rules (top menu over photos) ·
-    pages/accessibility.html:52
+  - Where: css/main.css `.hero .eyebrow, .page-hero .eyebrow, .cta-banner .eyebrow`
+    · pages/accessibility.html
 - **#23 Contact fields in the admin 'Chapter Info' tab change nothing on the site** (partly done)
   The /admin editor that showed these fields was decommissioned on Oct 21,
   2026. data/chapter.json still holds contact and rush-chair fields that no
