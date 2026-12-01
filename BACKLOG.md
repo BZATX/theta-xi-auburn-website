@@ -17,25 +17,14 @@ line doesn't match.
 Status on Oct 21: 30 fixed and published, 0 open, 6 partly done, 8 waiting on
 the owner or board, 10 done, 2 turned down, 1 no longer applies.
 
+Update, Dec 1, 2026: #3 is closed (owner confirmed a Grok bot monitors the
+alumni inbox). That leaves 7 waiting on the owner or board.
+
 ## Waiting on the owner or board
 
 These need a decision, an outside account, or a fact only a person can
 confirm. Some have a small code change that follows.
 
-- **#3 Alumni update form can be used to change someone's contact details** (needs the owner or board)
-  No website change is needed. The board should confirm that the Alumni
-  Inbox Monitor (run by Grok as of Oct 24, 2026, per the owner; ChatGPT
-  before) and its Drive runbook act only on real Netlify emails, send any
-  change to an existing email, phone or address to a person for review,
-  and treat form text as information, never as instructions.
-  Status note (Dec 1, 2026): still open on `main`. Claude's branch
-  `claude/great-sagan-6b17gi` marked this done from Drive-rule reading
-  (Nov 13); that close was not merged and is not board-verified. Keep
-  open until the board confirms the process above. Website docs must not
-  invent a confirm-via-existing-email/phone procedure.
-  - Where: Drive: Alumni Relations / Alumni Database & Contact Updates /
-    "Alumni Inbox & Database Update Procedure - Current" ·
-    pages/update-info.html · README.md:218-236
 - **#43 'Add to home screen' uses the housing corporation's name, not 'Auburn Theta Xi'** (needs the owner or board)
   The owner needs to decide whether the home-screen name should be 'Auburn
   Theta Xi' or stay 'Beta Zeta Association of Theta Xi'. After that, rename
@@ -300,6 +289,7 @@ small follow-up.
 
 - #1 Form confirmation messages never appear on the live site (done)
 - #2 Old rush-form and Service page links now show 'Page Not Found' (done)
+- #3 Alumni update form can be used to change someone's contact details (done, Dec 1, 2026: owner confirmed a Grok bot monitors the inbox. No website change. Do not reopen unless the owner asks.)
 - #4 'Up to $22,500 a year' doesn't match the scholarship amounts listed (turned down by the owner)
 - #5 James Voss's spacewalk is no longer the longest on record (done)
 - #6 Jimmy Rane is listed as CEO, but he stepped down in October 2025 (done)
