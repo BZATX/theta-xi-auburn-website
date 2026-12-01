@@ -1,6 +1,6 @@
 # Website handoff: current state
 
-**Last updated: Dec 1, 2026, about 11:15 AM Eastern.** Update this file at the
+**Last updated: Dec 1, 2026, about 11:20 AM Eastern.** Update this file at the
 end of any work session that changes what's live, what's waiting, or
 what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
 
@@ -17,11 +17,11 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Nov 28 timeline spine fix is the latest publish.
-  Stylesheet is `main.css?v=48`. Before that: Nov 28 polish batch
-  (`1c65147`, v46), Nov 13 polish (`5ee7602`), then Oct 24 security/privacy
-  (`a8109e9`, `02a6269`, `d4b7468`, plus `3b914f4`). Later commits on `main`
-  that only change docs should carry `[skip netlify]`, so they don't publish
+- **Live site:** the Dec 1 ChatGPT-findings batch is the latest publish.
+  Stylesheet is `main.css?v=49`. Before that: Nov 28 timeline spine
+  (`e61f0c9`, v48), Nov 28 polish (`1c65147`, v46), Nov 13 polish
+  (`5ee7602`), then Oct 24 security/privacy. Later commits on `main` that
+  only change docs should carry `[skip netlify]`, so they don't publish
   anything or use credits.
 - **Branches:** Netlify's production branch is `main`, and since Oct 21
   GitHub's default branch is `main` too. A GitHub ruleset, "Protect Main"
@@ -40,25 +40,30 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** ChatGPT-findings fixes plus backlog #3 close on
-  `cursor/chatgpt-findings-verify-9ec5` (Dec 1, 2026). Needs the owner's
-  "push to main" and one Netlify deploy. Stylesheet goes to `main.css?v=49`.
-  - Scholarships / page-hero eyebrow labels over photos (backlog #10):
-    near-white text; measured min contrast was 1.6:1, now at least 4.8:1
-    at 390 and 1280px, light and dark.
-  - Explore desktop dropdown: a fast Tab no longer skips to Scholarships
-    while the menu is opening (visibility transition + focusout harden).
-  - Backlog #3 closed in docs (owner confirmed a Grok bot monitors the
-    alumni inbox). Docs-only; no site change beyond the items above.
+- **Waiting to go live:** nothing.
+- **ChatGPT-findings batch pushed to `main` on Dec 1, 2026, about 11:20 AM Eastern**
+  (from `cursor/chatgpt-findings-verify-9ec5`, owner's "push to main", one
+  Netlify deploy). Stylesheet is now `main.css?v=49`. What it shipped:
+  - Page-hero / hero / CTA eyebrow labels over photos (backlog #10):
+    near-white; measured min was 1.6:1, now at least 4.8:1 at 390 and
+    1280px, light and dark.
+  - Explore desktop dropdown: fast Tab enters the menu while it opens
+    (no skip to Scholarships).
+  - Backlog #3 closed (owner confirmed a Grok bot monitors the alumni
+    inbox). Do not reopen unless the owner asks; do not invent process
+    details in the website docs.
+  Owner should hard-refresh Scholarships and try Tab through Explore on a
+  laptop. If Netlify shows "skipped", check credits then Deploys → Trigger
+  deploy → Deploy site.
 - **Backlog #3 closed (Dec 1, 2026).** Owner confirmed a Grok bot monitors
   the alumni inbox. Closed in `BACKLOG.md`. Do not reopen unless the owner
   asks. Do not invent further process details in the website docs.
 - **Timeline spine fix pushed to `main` on Nov 28, 2026, about 9:25 PM Eastern**
   (`e61f0c9` from `cursor/timeline-spine-full-42d3`, owner's "push to main",
-  one Netlify deploy). Stylesheet is now `main.css?v=48`. Soft track +
-  progress are real DOM nodes; when every step is filled, dark progress
-  matches the soft track bottom (no light stub under the last marker).
-  Owner should hard-refresh Recruitment and History.
+  one Netlify deploy). Stylesheet was `main.css?v=48` until the Dec 1
+  batch. Soft track + progress are real DOM nodes; when every step is
+  filled, dark progress matches the soft track bottom (no light stub under
+  the last marker).
 - **Polish batch pushed to `main` on Nov 28, 2026, about 8:35 PM Eastern**
   (`1c65147` from `cursor/ship-polish-batch-42d3`, owner's "push to main",
   one Netlify deploy). Stylesheet went to `main.css?v=46` (later bumped to
@@ -185,10 +190,10 @@ descriptions and link previews; a content security policy (test mode on
 public pages); and many fixes to the `/admin` editor, which was retired
 soon after (see below).
 
-Versions on the live site: `main.css?v=48` on every page since the Nov 28
-timeline spine fix (v46 was the earlier Nov 28 polish; v45 the Nov 13
-polish; v44 the Instagram columns on Oct 22). The waiting ChatGPT-findings
-branch bumps to 49.
+Versions on the live site: `main.css?v=49` on every page since the Dec 1
+ChatGPT-findings publish (v48 was the Nov 28 spine fix; v46 the earlier
+Nov 28 polish; v45 the Nov 13 polish; v44 the Instagram columns on Oct 22).
+The next stylesheet change needs 50.
 
 Testing: three rounds of independent checks before publishing (every page at
 320 to 1280px, light and dark, JavaScript off, print, large text, keyboard,

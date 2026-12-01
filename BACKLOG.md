@@ -82,18 +82,12 @@ confirm. Some have a small code change that follows.
 Accessibility barriers, inconsistencies, problems on some devices, and traps
 for whoever edits the site next.
 
-- **#10 Some text and buttons are too faint to read easily** (partly done → waiting publish)
-  Menu text over top photos was fixed in the Nov 28 polish (live, v46 then
-  v48). Form example text was fixed Oct 21. The remaining photo-label half
-  (hero / page-hero / CTA eyebrows, including Scholarships "Financial
-  Support") is fixed on `cursor/chatgpt-findings-verify-9ec5` (stylesheet
-  v49, waiting for "push to main"): measured against real pixels behind the
-  text at 390 and 1280px, light and dark, min contrast was 1.6:1 and is now
-  at least 4.8:1. Accessibility page AA claim is at pages/accessibility.html
-  (Measures We Take).
-  - Why it matters: Low-vision visitors struggle to read the main calls to
-    action, and the Accessibility page currently claims the site meets this
-    standard.
+- **#10 Some text and buttons are too faint to read easily** (fixed, published Dec 1, 2026)
+  Menu text over top photos was fixed in the Nov 28 polish. Form example
+  text was fixed Oct 21. Photo-label eyebrows over heroes (including
+  Scholarships "Financial Support") published Dec 1 with stylesheet v49:
+  measured min contrast was 1.6:1 and is now at least 4.8:1 at 390 and
+  1280px, light and dark.
   - Where: css/main.css `.hero .eyebrow, .page-hero .eyebrow, .cta-banner .eyebrow`
     · pages/accessibility.html
 - **#23 Contact fields in the admin 'Chapter Info' tab change nothing on the site** (partly done)
