@@ -14,6 +14,11 @@ working on it, follow the rules in `AGENTS.md`, and update this file when an
 item is done or turned down. Line numbers can drift; search for the text if a
 line doesn't match.
 
+`python3 scripts/check_site.py` now catches broken internal links, missing
+images, a sitemap that doesn't match the pages, and a stylesheet version that
+wasn't bumped. It does not close the items below. Outside links, facts, and
+decisions still need a person.
+
 Status on Oct 21: 30 fixed and published, 0 open, 6 partly done, 8 waiting on
 the owner or board, 10 done, 2 turned down, 1 no longer applies.
 

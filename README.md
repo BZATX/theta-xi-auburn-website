@@ -46,8 +46,11 @@ So:
 
 - Collect approved changes on a working branch and publish them together,
   not one at a time.
-- If Netlify skips a deploy, check the credits, then use Netlify → Deploys →
-  Trigger deploy → Deploy site instead of pushing again.
+- A push that only changes notes (not a page, the stylesheet, a script, the
+  data files, or a photo) does not publish and does not use a credit. Netlify
+  shows that deploy as skipped. That is expected. Don't trigger a deploy for it.
+- If a push that does change the site is skipped, check the credits, then use
+  Netlify → Deploys → Trigger deploy → Deploy site instead of pushing again.
 
 ### Example requests that work well
 
@@ -141,8 +144,9 @@ stylesheet version.
 | `system/` | Crest and the Zeffy QR code |
 | `brand/` | The Beta Zeta house logos in SVG and PNG; see its README and use them as supplied |
 
-Resize photos to at most 1800px and save as JPEG (aim for a few hundred KB)
-before committing.
+Save photos as JPEG. The check rejects a new photo whose long side is over
+1800 pixels. Aim for a few hundred KB. That size is not a hard failure,
+because many photos already on the site are larger.
 
 How photos are written into the pages, so they load quickly:
 
@@ -172,8 +176,8 @@ index.html        Home page
 pages/*.html      The other 16 pages (about, recruitment, leadership = Meet the
                   Officers, journal = Social, alumni, donate, history, …)
 css/main.css      The whole design system (colors and fonts are variables at the top)
-js/layout.js      Navbar and footer for every page. Edit nav links HERE, then
-                  update the short no-JavaScript menu and footer line on each page
+js/layout.js      Navbar and footer. The check keeps each page's no-JavaScript
+                  menu and footer line in step with this file
 js/main.js        Menus and animations, JSON rendering, the photo viewer,
                   and both forms (rush-interest, alumni-update)
 data/             Content JSON (see above)
@@ -183,23 +187,12 @@ _headers          Security headers (including the content security policy:
 robots.txt, sitemap.xml, site.webmanifest, icons, og-image.png
 ```
 
-Conventions that keep the site easy to maintain:
-
-- Every page loads `css/main.css?v=N` (currently 42). Bump `N` on every page
-  whenever `css/main.css` changes, so visitors' browsers fetch the new
-  styles.
-- The navbar and footer exist only in `js/layout.js`; never edit them page by
-  page. The exception is the short `<noscript>` menu and footer line on each
-  page, shown only when JavaScript is off; keep those in step with
-  `js/layout.js`.
-- Values from the JSON files are escaped with `esc()` in `js/main.js` before
-  they go into the page. Keep doing that.
-- Text colors must reach WCAG AA contrast (4.5:1 for normal text) in light and
-  dark mode. Small links use the `--azure-text` blue; orange is for buttons
-  and accents (plus the light-orange hover on footer links, which sit on
-  navy). See `AGENTS.md` for details.
-- Preview locally with `python3 -m http.server 8765` from the repo root (a
-  server is required; opening the files directly can't load the JSON).
+`python3 scripts/check_site.py` checks links, the sitemap, the stylesheet
+version, the security policy, forms, the no-JavaScript menu, and photo size.
+GitHub runs it on every pull request. Contrast is still measured by a person:
+4.5:1 for normal text, in light and dark, on the real background. Details are
+in `AGENTS.md`. Preview with `python3 -m http.server 8765` from the repo root.
+Opening the files directly can't load the JSON.
 
 ---
 

@@ -2,6 +2,8 @@
 *.swp
 .vscode/
 .idea/
+__pycache__/
+*.pyc
 
 # Local secrets, Netlify CLI state, and downloaded form submissions
 # (rush and alumni form exports are personal data: never commit them)

@@ -1,0 +1,6 @@
+# A push that does not change a page, stylesheet, script, data file, or image
+# does not publish. Exit 0 skips the deploy. Exit 1 builds.
+# The decision is the file list, not the commit message. "[skip netlify]"
+# cannot hide a change to the site. Credits are only spent when the site changes.
+[build]
+  ignore = "bash scripts/netlify_ignore.sh"
