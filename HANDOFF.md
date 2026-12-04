@@ -1,8 +1,9 @@
 # Website handoff: current state
 
-**Last updated: Dec 1, 2026, about 11:20 AM Eastern.** Update this file at the
-end of any work session that changes what's live, what's waiting, or
-what's open. Dates are US Eastern time. Rules for any AI tool working here are in `AGENTS.md`.
+**Last updated: Dec 4, 2026.** Update this file when a publish changes what's
+live, what's waiting, or what's open. Dates are US Eastern time. Rules for
+any AI tool are in `AGENTS.md`. The Dec 4 notes below are on a draft branch
+until that branch is merged. The live site is still the Dec 1 publish.
 
 ## At a glance
 
@@ -20,9 +21,10 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Live site:** the Dec 1 ChatGPT-findings batch is the latest publish.
   Stylesheet is `main.css?v=49`. Before that: Nov 28 timeline spine
   (`e61f0c9`, v48), Nov 28 polish (`1c65147`, v46), Nov 13 polish
-  (`5ee7602`), then Oct 24 security/privacy. Later commits on `main` that
-  only change docs should carry `[skip netlify]`, so they don't publish
-  anything or use credits.
+  (`5ee7602`), then Oct 24 security/privacy. A push that does not change a
+  page, stylesheet, script, data file, or image does not publish: Netlify
+  skips it (`netlify.toml`). `[skip netlify]` is not required for that, and
+  the check rejects that label on a commit that does change the site.
 - **Branches:** Netlify's production branch is `main`, and since Oct 21
   GitHub's default branch is `main` too. A GitHub ruleset, "Protect Main"
   (added Oct 21), stops anyone deleting `main` or force-pushing to it;
@@ -40,7 +42,9 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** nothing.
+- **Waiting to go live:** nothing on the pages. A draft (not approved) adds
+  the site checks and shortens the assistant instructions. It does not change
+  what visitors see.
 - **ChatGPT-findings batch pushed to `main` on Dec 1, 2026, about 11:20 AM Eastern**
   (from `cursor/chatgpt-findings-verify-9ec5`, owner's "push to main", one
   Netlify deploy). Stylesheet is now `main.css?v=49`. What it shipped:
@@ -53,8 +57,7 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
     inbox). Do not reopen unless the owner asks; do not invent process
     details in the website docs.
   Owner should hard-refresh Scholarships and try Tab through Explore on a
-  laptop. If Netlify shows "skipped", check credits then Deploys → Trigger
-  deploy → Deploy site.
+  laptop.
 - **Backlog #3 closed (Dec 1, 2026).** Owner confirmed a Grok bot monitors
   the alumni inbox. Closed in `BACKLOG.md`. Do not reopen unless the owner
   asks. Do not invent further process details in the website docs.
@@ -78,8 +81,7 @@ what's open. Dates are US Eastern time. Rules for any AI tool working here are i
     active step, azure spine, scroll-triggered smooth CSS easing.
   Gallery/news photo fills (items 1–2) still wait on real photos. Owner
   should hard-refresh Home, Philanthropy, Recruitment, Brotherhood, and
-  About on a phone and a laptop; if Netlify shows "skipped", check credits
-  then Deploys → Trigger deploy → Deploy site.
+  About on a phone and a laptop.
 - **Polish pass pushed to `main` on Nov 13, 2026, about 9:20 PM Eastern**
   (`5ee7602`, owner's "push to main", one Netlify deploy). Found by looking
   at every page at phone, tablet and laptop width in light and dark mode.
@@ -221,19 +223,15 @@ Still to do now that it's pushed:
 
 ## Publishing checklist
 
-1. Confirm the Netlify account has credits (Netlify dashboard → billing).
-2. Check that `main` hasn't moved:
-   `git log --oneline origin/<your-branch>..origin/main` should print
-   nothing. If it prints commits (another tool or person published), merge
-   `origin/main` into your branch first.
-3. Review what's waiting with the owner
-   (`git log --oneline origin/main..origin/<your-branch>`), then push your
-   branch to `main` once, after the owner says "push to main".
-4. A few minutes later, the owner checks the changed pages on the live
-   site, on a phone and a laptop. If a deploy shows "skipped" in Netlify,
-   see the credits note above.
-5. If a page looks unstyled or old, refresh once; the stylesheet version
-   bump should handle returning visitors.
+1. The owner confirms the Netlify account has credits.
+2. `python3 scripts/check_site.py` passes. If `css/main.css` changed, the
+   check also requires the `main.css?v=` number on every page to move.
+3. The owner says "push to main". Push once.
+4. The owner checks the changed pages on the live site, on a phone and a
+   laptop. If Netlify says skipped or paused, check credits, then Deploys →
+   Trigger deploy → Deploy site. Don't push again to force it.
+5. If a page looks unstyled, refresh once. The stylesheet version number is
+   what tells a returning browser to fetch the new file.
 6. Update this file.
 
 ## Things only a person can do
@@ -356,11 +354,11 @@ Stylesheet is `main.css?v=43` on every page.
 
 ## How to check work
 
-- Local preview: `python3 -m http.server 8765` from the repo root.
-- Browser tests: in Claude's cloud sessions, Playwright with Chromium at
-  `/opt/pw-browsers/chromium`; on a local machine, a normal browser's phone
-  view and dark mode. Check every page at 390px and 1280px wide, light and
-  dark mode, for console errors and sideways scrolling.
-- Contrast: measure text against the real background behind it (hide the
-  text, screenshot the area, compare against the darkest or lightest pixels).
-  Check hover and current-page states too.
+- `python3 scripts/check_site.py` checks links, the sitemap, page structure,
+  the security policy, forms, the no-JavaScript menu, photo size, and the
+  house-mark files. GitHub runs the same check on pull requests.
+- Preview: `python3 -m http.server 8765` from the repo root.
+- A person still looks. The script cannot see contrast, sideways scrolling,
+  or a stretched photo. Check changed pages at phone and laptop width, in
+  light and dark. Measure contrast against the real background, including
+  hover and the current page. Details are in `AGENTS.md`.
