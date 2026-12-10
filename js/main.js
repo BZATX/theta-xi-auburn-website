@@ -836,8 +836,22 @@ document.addEventListener("DOMContentLoaded", () => {
       check();
     });
 
+    // Alumni update: initiation and graduation years are separate fields.
+    // At least one must be filled so the board can match the brother.
+    const yearPair = Array.from(form.querySelectorAll("[data-year-pair]"));
+    const syncYearPair = () => {
+      if (yearPair.length < 2) return;
+      const filled = yearPair.some((field) => field.value.trim());
+      const message = filled ? "" : "Enter an initiation year, a graduation year, or both.";
+      yearPair.forEach((field, i) => field.setCustomValidity(i === 0 ? message : ""));
+    };
+    yearPair.forEach((field) => field.addEventListener("input", syncYearPair));
+    syncYearPair();
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      syncYearPair();
+      if (!form.reportValidity()) return;
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalText = submitBtn.textContent;
       submitBtn.disabled = true;

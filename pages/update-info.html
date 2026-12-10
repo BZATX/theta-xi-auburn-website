@@ -70,25 +70,29 @@
         <div class="glass form-shell reveal">
           <span class="eyebrow">Stay Connected</span>
           <h2 class="section-title">Contact Information Update</h2>
-          <p style="margin-bottom:2rem;">Your name and an approximate year are all we need to find you. Everything else is optional. Updates go straight to the Alumni Board.</p>
+          <p style="margin-bottom:2rem;">Your name and at least one year (initiation or graduation) are all we need to find you. Everything else is optional. Updates go straight to the Alumni Board.</p>
 
           <form name="alumni-update" method="POST" data-ajax-submit data-netlify="true" netlify-honeypot="website_confirm"
                 data-success="Thank you! Your information has been sent to the Alumni Board."
                 data-error="There was an issue submitting the form. Please email betazetatxalumni@gmail.com directly.">
             <input type="hidden" name="form-name" value="alumni-update">
-            <p class="form-legend">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+            <p class="form-legend">Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required. Enter an initiation year, a graduation year, or both.</p>
             <div class="form-grid">
               <div class="form-group">
                 <label for="au-name">Full Name&nbsp;<span class="req" aria-hidden="true">*</span></label>
                 <input type="text" id="au-name" name="fullName" class="form-control" placeholder="John Doe" autocomplete="name" required>
               </div>
               <div class="form-group">
-                <label for="au-year">Initiation or Graduation Year (approx.)&nbsp;<span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="au-year" name="year" class="form-control" placeholder="1991" required>
-              </div>
-              <div class="form-group">
                 <label for="au-bz">BZ Number (roll number, if you know it)</label>
                 <input type="text" id="au-bz" name="bzNumber" class="form-control" placeholder="e.g. 642">
+              </div>
+              <div class="form-group">
+                <label for="au-initiation-year">Initiation Year (approx.)</label>
+                <input type="text" id="au-initiation-year" name="initiationYear" class="form-control" placeholder="1988" inputmode="numeric" data-year-pair>
+              </div>
+              <div class="form-group">
+                <label for="au-graduation-year">Graduation Year (approx.)</label>
+                <input type="text" id="au-graduation-year" name="graduationYear" class="form-control" placeholder="1991" inputmode="numeric" data-year-pair>
               </div>
               <div class="form-group">
                 <label for="au-email">Email Address</label>
