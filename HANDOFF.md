@@ -1,9 +1,8 @@
 # Website handoff: current state
 
-**Last updated: Dec 4, 2026.** Update this file when a publish changes what's
+**Last updated: Dec 10, 2026.** Update this file when a publish changes what's
 live, what's waiting, or what's open. Dates are US Eastern time. Rules for
-any AI tool are in `AGENTS.md`. The Dec 4 notes below are on a draft branch
-until that branch is merged. The live site is still the Dec 1 publish.
+any AI tool are in `AGENTS.md`.
 
 ## At a glance
 
@@ -18,13 +17,20 @@ until that branch is merged. The live site is still the Dec 1 publish.
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Dec 1 ChatGPT-findings batch is the latest publish.
-  Stylesheet is `main.css?v=49`. Before that: Nov 28 timeline spine
-  (`e61f0c9`, v48), Nov 28 polish (`1c65147`, v46), Nov 13 polish
-  (`5ee7602`), then Oct 24 security/privacy. A push that does not change a
-  page, stylesheet, script, data file, or image does not publish: Netlify
-  skips it (`netlify.toml`). `[skip netlify]` is not required for that, and
-  the check rejects that label on a commit that does change the site.
+- **Live site:** the Dec 10 alumni year-fields change is the latest publish
+  (`1052828` from `cursor/alumni-year-fields-aea4`, PR #5, owner's
+  "push to main"). Update Your Info now has separate Initiation Year and
+  Graduation Year fields (at least one required). Privacy page wording
+  matches. Stylesheet is still `main.css?v=49`. Before that: Dec 1
+  ChatGPT-findings batch, Nov 28 timeline spine (`e61f0c9`, v48), Nov 28
+  polish (`1c65147`, v46), Nov 13 polish (`5ee7602`), then Oct 24
+  security/privacy. A push that does not change a page, stylesheet,
+  script, data file, or image does not publish: Netlify skips it
+  (`netlify.toml`). `[skip netlify]` is not required for that, and the
+  check rejects that label on a commit that does change the site.
+  **Owner follow-up:** the Alumni Inbox Monitor should look for
+  `initiationYear` and `graduationYear` instead of a single `year`
+  field.
 - **Branches:** Netlify's production branch is `main`, and since Oct 21
   GitHub's default branch is `main` too. A GitHub ruleset, "Protect Main"
   (added Oct 21), stops anyone deleting `main` or force-pushing to it;
@@ -42,9 +48,15 @@ until that branch is merged. The live site is still the Dec 1 publish.
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** nothing on the pages. A draft (not approved) adds
-  the site checks and shortens the assistant instructions. It does not change
-  what visitors see.
+- **Waiting to go live:** nothing on the pages.
+- **Alumni year fields pushed to `main` on Dec 10, 2026, about 4:45 PM Eastern**
+  (`1052828` from `cursor/alumni-year-fields-aea4`, PR #5, owner's
+  "push to main", one Netlify deploy). No stylesheet bump. What it shipped:
+  - Update Your Info: Initiation Year and Graduation Year are separate;
+    name plus at least one year are required.
+  - Privacy page lists both year fields and the same required rule.
+  Owner should hard-refresh Update Your Info, and update the Alumni Inbox
+  Monitor rules for the new field names.
 - **ChatGPT-findings batch pushed to `main` on Dec 1, 2026, about 11:20 AM Eastern**
   (from `cursor/chatgpt-findings-verify-9ec5`, owner's "push to main", one
   Netlify deploy). Stylesheet is now `main.css?v=49`. What it shipped:
