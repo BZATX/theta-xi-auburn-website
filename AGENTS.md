@@ -48,6 +48,8 @@ Preview with `python3 -m http.server 8765` from the repo root. Opening the files
 
 Before calling a visual change done, look at every changed page at 390px and 1280px, light and dark, for console errors, sideways scrolling, and stretched photos. A page can load with no errors and still stretch a photo. The stylesheet keeps `img { height: auto }` so a width and height on a photo can't stretch it. That does not catch a bad crop.
 
+To measure contrast and check keyboard use, labels, and tap targets, follow `.agents/skills/accessibility-check/SKILL.md`.
+
 ## Board records
 
 Drive rules win if they disagree with this file. Tell the owner. Open the Drive rules from this link, not by title: https://docs.google.com/document/d/1u5CTOla-NgdBcr3JN9JjFeRBdmlIx9tSbz-ERxmfhY8/edit
