@@ -1795,6 +1795,69 @@ def self_test() -> list[str]:
         else:
             print("PASSES netlify-ignore with no previous deploy still builds")
 
+    # What Netlify compares with is not always the last publish. On Dec 30, 2026
+    # that canceled a real site change (PR 7).
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / "site"
+        root.mkdir()
+
+        def commit(name: str, text: str) -> str:
+            (root / name).write_text(text, encoding="utf-8")
+            git(root, "add", name)
+            git(root, *identity, "commit", "-m", f"change {name}")
+            return git(root, "rev-parse", "HEAD").stdout.strip()
+
+        def decides(want: int, cached: str, new: str, label: str, where: Path = root) -> None:
+            env = os.environ.copy()
+            env["CACHED_COMMIT_REF"] = cached
+            env["COMMIT_REF"] = new
+            got = subprocess.run(["bash", str(script)], cwd=where, env=env).returncode
+            if got != want:
+                problems.append(f"netlify-ignore: {label} should {'build' if want else 'skip'} (exit {want}), got {got}")
+            else:
+                print(f"PASSES netlify-ignore {'builds' if want else 'skips'}: {label}")
+
+        identity = ("-c", "user.email=t@example.com", "-c", "user.name=T", "-c", "core.hooksPath=/dev/null")
+        git(root, "init", "-b", "main")
+        published = commit("index.html", "home")
+        git(root, "checkout", "-q", "-b", "squashed")
+        squashed_preview = commit("index.html", "home, squashed change")
+        git(root, "checkout", "-q", "main")
+        docs = commit("README.md", "docs")
+        squash = commit("index.html", "home, squashed change")
+        decides(1, squash, squash, "a site change compared with itself")
+        decides(1, squashed_preview, squash, "a squash merge compared with its own preview")
+        decides(1, docs, squash, "a squash merge compared with the last commit on main")
+        decides(0, published, docs, "notes only since the last publish")
+
+        git(root, "checkout", "-q", "-b", "merged")
+        merged_preview = commit("index.html", "home, merged change")
+        second_push = commit("README.md", "docs from the branch")
+        decides(0, merged_preview, second_push, "a preview when only notes changed since the last preview")
+        git(root, "checkout", "-q", "main")
+        docs_again = commit("NOTES.md", "more docs")
+        git(root, *identity, "merge", "--no-ff", "-m", "merge", "merged")
+        merge = git(root, "rev-parse", "HEAD").stdout.strip()
+        decides(1, second_push, merge, "a merge commit compared with its own preview")
+        decides(1, docs_again, merge, "a merge commit compared with the last commit on main")
+        after = commit("NOTES.md", "docs after the merge")
+        decides(0, merge, after, "notes only after a merge commit")
+
+        (root / "pages").mkdir()
+        page = commit("pages/old.html", "a page long enough to be seen as moved")
+        (root / "archive").mkdir()
+        git(root, "mv", "pages/old.html", "archive/old.html")
+        git(root, *identity, "commit", "-m", "move a page out of the site")
+        moved = git(root, "rev-parse", "HEAD").stdout.strip()
+        decides(1, page, moved, "a page moved out of the site")
+
+        for depth, want, label in ((1, 1, "the last publish is outside a shallow clone"), (2, 0, "notes only inside a shallow clone")):
+            last = commit("NOTES.md", f"docs {depth}")
+            before = git(root, "rev-parse", "HEAD^").stdout.strip()
+            shallow = Path(tmp) / f"shallow-{depth}"
+            git(root, "clone", "-q", "--depth", str(depth), root.as_uri(), str(shallow))
+            decides(want, before, last, label, shallow)
+
     return problems
 
 

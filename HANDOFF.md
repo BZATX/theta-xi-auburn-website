@@ -1,6 +1,6 @@
 # Website handoff: current state
 
-**Last updated: Dec 10, 2026.** Update this file when a publish changes what's
+**Last updated: Dec 30, 2026.** Update this file when a publish changes what's
 live, what's waiting, or what's open. Dates are US Eastern time. Rules for
 any AI tool are in `AGENTS.md`.
 
@@ -48,7 +48,28 @@ any AI tool are in `AGENTS.md`.
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** nothing on the pages.
+- **Waiting to go live:** two batches, in one publish. PR #7 was merged to
+  `main` on Dec 30, 2026, at 8:14 PM Eastern (`6934040`, owner's approval), but
+  Netlify canceled its deploy. It goes live when the PR from
+  `cursor/contrast-older-misses-c650` is merged. Until then the live site is
+  still the Dec 10 version with `main.css?v=49`.
+  - PR #7 (stylesheet v50): 20 small texts and lines over photos now reach
+    4.5:1. Small gray and small blue text is a little stronger on every page,
+    and the Auburn sign and tailgate photos are slightly darker.
+  - The second PR (stylesheet v51): see-through buttons on the photo banners
+    turn darker under the mouse instead of lighter; the plain Instagram link
+    and the "404" label reach 4.5:1; the small "For Families" label above "For
+    Parents" is gone; and the skip rule is fixed (next item).
+  - After it publishes, check the live pages and update this file.
+- **Why PR #7 did not publish:** not credits. Netlify's message was "Canceled
+  build due to no content change", which is what it says when
+  `scripts/netlify_ignore.sh` decides to skip. The script gives the right
+  answer against every earlier commit on `main`. It only skipped when compared
+  with PR #7's own commit or its preview, so Netlify gave it one of those. The
+  log doesn't settle which. The script now builds in both cases, and whenever
+  the comparison isn't an earlier commit on `main`'s own history. If Netlify
+  ever has nothing saved to compare with, a notes-only push will publish too
+  and use 15 credits.
 - **Alumni year fields pushed to `main` on Dec 10, 2026, about 4:45 PM Eastern**
   (`1052828` from `cursor/alumni-year-fields-aea4`, PR #5, owner's
   "push to main", one Netlify deploy). No stylesheet bump. What it shipped:
@@ -133,8 +154,8 @@ any AI tool are in `AGENTS.md`.
   between 7 PM Oct 20 and 8:42 AM Oct 21, and a second push on Oct 21
   published. Each push to `main` that changes the site is a paid
   "production deploy"; previews of other branches are free. Publish in
-  batches. If a deploy is skipped, check credits first, then use Netlify →
-  Deploys → Trigger deploy → Deploy site rather than pushing again.
+  batches. If a deploy doesn't go out, read its message first (see the
+  publishing checklist below). Credits are only one possible reason.
 - **Live checks:** Claude's cloud sessions can't reach auburnthetaxi.com, so
   the owner checks the live pages after a publish.
 
@@ -207,7 +228,8 @@ soon after (see below).
 Versions on the live site: `main.css?v=49` on every page since the Dec 1
 ChatGPT-findings publish (v48 was the Nov 28 spine fix; v46 the earlier
 Nov 28 polish; v45 the Nov 13 polish; v44 the Instagram columns on Oct 22).
-The next stylesheet change needs 50.
+`main` has 50 (PR #7, not live yet) and the PR after it has 51. The next
+stylesheet change after those needs 52.
 
 Testing: three rounds of independent checks before publishing (every page at
 320 to 1280px, light and dark, JavaScript off, print, large text, keyboard,
@@ -240,8 +262,13 @@ Still to do now that it's pushed:
    check also requires the `main.css?v=` number on every page to move.
 3. The owner says "push to main". Push once.
 4. The owner checks the changed pages on the live site, on a phone and a
-   laptop. If Netlify says skipped or paused, check credits, then Deploys →
-   Trigger deploy → Deploy site. Don't push again to force it.
+   laptop. If the change isn't live, open the deploy in Netlify → Deploys and
+   read its message. "Canceled build due to no content change" is the skip
+   rule, not credits: ask the assistant to look at `scripts/netlify_ignore.sh`.
+   A 2022 answer on Netlify's forum says Trigger deploy runs the same rule, so
+   it may be canceled again. If the message is about credits or a paused
+   project, sort that out, then use Trigger deploy → Deploy site. Don't push
+   again to force it.
 5. If a page looks unstyled, refresh once. The stylesheet version number is
    what tells a returning browser to fetch the new file.
 6. Update this file.

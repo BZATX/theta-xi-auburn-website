@@ -28,7 +28,9 @@ When a publish goes out, update `HANDOFF.md`.
 
 A push to `main` that changes a page, stylesheet, script, data file, or image is a Netlify production deploy and spends credits. Publish in a batch, not after every small fix. Branch previews do not spend credits.
 
-Netlify skips the deploy when none of those files changed (`netlify.toml`). You do not need `[skip netlify]` on a docs-only commit. The check fails if a commit that changes the site uses that label, because the label must not hide a real site change. If Netlify skips or pauses a deploy that should have gone out, check credits, then the owner uses Deploys → Trigger deploy → Deploy site. Don't push again to force it.
+Netlify skips the deploy when none of those files changed (`netlify.toml`). You do not need `[skip netlify]` on a docs-only commit. The check fails if a commit that changes the site uses that label, because the label must not hide a real site change. The skip rule is `scripts/netlify_ignore.sh`. It builds whenever Netlify gives it nothing safe to compare with.
+
+If a deploy that should have gone out didn't, read its message in Netlify → Deploys first. "Canceled build due to no content change" means the skip rule stopped it, not credits: find out why and tell the owner. Trigger deploy may not get past it, because a 2022 answer on Netlify's forum says that button runs the same rule. If the message is about credits or a paused project, the owner sorts out credits, then uses Deploys → Trigger deploy → Deploy site. Don't push again to force it.
 
 Show the change before it goes live: laptop and phone width, light and dark.
 
