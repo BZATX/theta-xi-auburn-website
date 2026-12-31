@@ -62,7 +62,7 @@ any AI tool are in `AGENTS.md`.
     when its content changes.
   - The home page's structured data links to the chapter's AUinvolve page.
 - **Spring rush, rush chair and service hours** (branch
-  `cursor/spring-rush-2027-8a30`, stylesheet `main.css?v=53`). Pending until
+  `cursor/spring-rush-2027-8a30`, stylesheet `main.css?v=54`). Pending until
   this entry is on `main`; once it is, they are published.
   - **Take these down in February 2027:** Auburn's spring dates, the four
     chapter events and the Instagram link in the "When can I rush?" card
