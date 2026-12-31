@@ -61,6 +61,11 @@ any AI tool are in `AGENTS.md`.
   - `sitemap.xml` has a last-changed date for every page. Change a page's date
     when its content changes.
   - The home page's structured data links to the chapter's AUinvolve page.
+- **Dues in the Rush FAQ** (branch `cursor/rush-faq-dues-8a30`, stylesheet
+  `main.css?v=55`). Pending until this entry is on `main`; once it is, it is
+  published. "Does rushing cost anything?" gives the 2026 dues and a cost table
+  that opens on click. The figures are from Auburn's IFC dues page and need the
+  treasurer's OK before publishing. Check them each year.
 - **Spring rush, rush chair and service hours** (branch
   `cursor/spring-rush-2027-8a30`, stylesheet `main.css?v=54`). Pending until
   this entry is on `main`; once it is, they are published.
