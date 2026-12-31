@@ -5,15 +5,19 @@ Run from anywhere:
 
     python3 scripts/check_site.py
     python3 scripts/check_site.py --self-test
+    python3 scripts/check_site.py --write-cards
 
 The first command checks this repo. The second builds a tiny broken example
-for each check and confirms the check reports it. Uses only the Python
+for each check and confirms the check reports it. The third copies the
+officers, notable alumni and news posts from data/ into their pages. Uses only the Python
 standard library.
 """
 
 from __future__ import annotations
 
+import datetime
 import hashlib
+import html
 import json
 import os
 import posixpath
@@ -562,8 +566,79 @@ def check_links(root: Path) -> list[str]:
     return errors
 
 
-def check_sitemap(root: Path) -> list[str]:
+# Pages that also show content from data/, for "did this page change?".
+DATA_PAGES = {
+    "data/members.json": ("index.html", "pages/leadership.html"),
+    "data/journal.json": ("index.html", "pages/journal.html", "pages/alumni.html"),
+    "data/chapter.json": ("index.html",),
+    "data/gallery.json": ("pages/brotherhood.html",),
+    "data/instagram.json": ("pages/journal.html", "pages/brotherhood.html"),
+    "data/alumni.json": ("pages/alumni.html",),
+}
+# A pull request can sit for a few days between the edit and the publish.
+SITEMAP_DATE_SLACK = datetime.timedelta(days=7)
+
+
+def sitemap_dates(text: str) -> dict[str, str]:
+    dates = {}
+    for block in re.findall(r"<url>(.*?)</url>", text, re.S):
+        loc = re.search(r"<loc>\s*([^<]+?)\s*</loc>", block)
+        lastmod = re.search(r"<lastmod>\s*([^<]*?)\s*</lastmod>", block)
+        if loc:
+            dates[loc.group(1)] = lastmod.group(1) if lastmod else ""
+    return dates
+
+
+def check_sitemap_dates(root: Path, base: str | None = None, today: datetime.date | None = None) -> list[str]:
     errors = []
+    sitemap = root / "sitemap.xml"
+    if not sitemap.is_file():
+        return errors
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    dates = {}
+    for loc, value in sitemap_dates(sitemap.read_text(encoding="utf-8")).items():
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                raise ValueError
+            dates[loc] = datetime.date.fromisoformat(value)
+        except ValueError:
+            errors.append(f"sitemap: {loc} needs a <lastmod> date like 2026-12-30 (found {value or 'none'})")
+            continue
+        if dates[loc] > today:
+            errors.append(f"sitemap: {loc} says it last changed on {value}, which is in the future")
+    if base is None:
+        base = os.environ.get("CHECK_BASE", "").strip()
+    if not base or set(base) <= {"0"}:
+        return errors
+
+    def before(name: str) -> str | None:
+        shown = git(root, "show", f"{base}:{name}", check=False)
+        return shown.stdout if shown.returncode == 0 else None
+
+    def content(text: str) -> str:
+        return re.sub(r"main\.css\?v=\d+", "", text)
+
+    old_dates = sitemap_dates(before("sitemap.xml") or "")
+    fed_by_changed_data = set()
+    for name, pages in DATA_PAGES.items():
+        path = root / name
+        old = before(name)
+        if old is not None and path.is_file() and path.read_text(encoding="utf-8") != old:
+            fed_by_changed_data.update(pages)
+    for path in public_pages(root):
+        name = rel(root, path)
+        loc = page_url(name)
+        old = before(name)
+        if old is None or loc not in dates or old_dates.get(loc) != dates[loc].isoformat():
+            continue
+        changed = content(old) != content(path.read_text(encoding="utf-8")) or name in fed_by_changed_data
+        if changed and today - dates[loc] > SITEMAP_DATE_SLACK:
+            errors.append(f"sitemap: {name} changed, but sitemap.xml still says it last changed on {dates[loc]}. Set its <lastmod> to today's date.")
+    return errors
+
+
+def check_sitemap(root: Path) -> list[str]:
+    errors = check_sitemap_dates(root)
     sitemap = root / "sitemap.xml"
     if not sitemap.is_file():
         return ["sitemap: sitemap.xml is missing"]
@@ -960,9 +1035,9 @@ def check_json(root: Path) -> list[str]:
     members, _path = load("members.json")
     if isinstance(members, dict):
         for i, member in enumerate(members.get("members") or []):
-            for key in ("name", "role", "photo"):
-                if not str(member.get(key, "")).strip():
-                    errors.append(f"json: data/members.json member {i + 1} needs {key}")
+            # A blank name, photo or bio shows as "Coming Soon".
+            if not str(member.get("role", "")).strip():
+                errors.append(f"json: data/members.json member {i + 1} needs role")
             photo = str(member.get("photo", ""))
             if photo and not re.search(r"\.(?:jpe?g|png|webp|gif|svg)$", photo, re.I):
                 errors.append(f"json: data/members.json photo for {member.get('name', i)} is not an image path")
@@ -1013,6 +1088,161 @@ def check_json(root: Path) -> list[str]:
             if not re.fullmatch(r"https://(www\.)?instagram\.com/\S+", str(url)):
                 errors.append(f"json: data/instagram.json post is not an Instagram address: {url}")
     return errors
+
+
+# The officers, notable alumni and news posts are written into their pages as well as
+# read from data/, because most search and AI tools don't run scripts. These
+# follow the card templates in js/main.js, which leaves matching cards alone.
+CARD_PAGES = {
+    "index.html": ('data-members="4"', "data/members.json"),
+    "pages/leadership.html": ("data-members", "data/members.json"),
+    "pages/alumni.html": ("data-alumni", "data/alumni.json"),
+    "pages/journal.html": ("data-journal", "data/journal.json"),
+}
+WRITE_CARDS = "python3 scripts/check_site.py --write-cards"
+
+
+def _card_photo(value: object) -> str:
+    path = str(value or "").strip()
+    if not path:
+        return ""
+    if not re.match(r"[a-z][a-z0-9+.-]*:|/", path, re.I):
+        path = "/" + path
+    url = urllib.parse.quote(path, safe="/:?#[]@!$&*+,;=%~")
+    return f""" data-bg style="--bg:url('{html.escape(url)}')\""""
+
+
+def _card_link(value: object, label: str) -> str:
+    link = str(value or "").strip()
+    if not link:
+        return ""
+    if re.match(r"https?://", link, re.I):
+        attrs = f'href="{html.escape(link)}" target="_blank" rel="noopener"'
+    elif re.fullmatch(r"[\w-]+\.html(?:#[\w-]+)?", link):
+        attrs = f'href="../pages/{html.escape(link)}"'
+    else:
+        raise ValueError(f"the link {link!r} should be a full https:// address or a page such as update-info.html")
+    return f'<a class="card-link" {attrs}>{html.escape(label, quote=False)} <span class="arrow">&rarr;</span></a>'
+
+
+def _phone_links(value: object) -> str:
+    number = html.escape(str(value))
+    digits = re.sub(r"\D", "", str(value))
+    digits = digits[1:] if len(digits) == 11 and digits[0] == "1" else digits
+    return (
+        f'<p class="member-contact member-phone"><a href="tel:+1{digits}" aria-label="Call {number}">Call</a> or '
+        f'<a href="sms:+1{digits}" aria-label="Text {number}">text</a> <span style="display:inline-block">{number}</span></p>'
+    )
+
+
+def _member_card(member: dict, i: int) -> list[str]:
+    def text(key: str) -> str:
+        return html.escape(str(member.get(key) or ""), quote=False)
+    photo = _card_photo(member.get("photo"))
+    name, role, email = text("name"), text("role"), html.escape(str(member.get("email") or ""))
+    meta = " · ".join(part for part in (text("major"), text("hometown")) if part)
+    bio = text("bio") or (f"{'Bio' if photo else 'Photo and bio'} coming soon." if name else "")
+    return [
+        f'<article class="glass-card member-card reveal d{i % 4 + 1}">',
+        f'  <div class="member-photo{"" if photo else " photo-soon"}"{photo}></div>',
+        '  <div class="member-body">',
+        f'    <h3>{name or role}</h3>',
+        f'    <span class="member-role">{role if name else "Coming Soon"}</span>',
+        f'    <p class="member-meta">{meta}</p>' if meta else "",
+        f'    <p class="member-bio">{bio}</p>' if bio else "",
+        f'    <a class="member-contact" href="mailto:{email}">{email}</a>' if email else "",
+        "    " + _phone_links(member["phone"]) if member.get("phone") else "",
+        "  </div>",
+        "</article>",
+    ]
+
+
+def _alumni_card(person: dict, i: int) -> list[str]:
+    def text(key: str) -> str:
+        return html.escape(str(person.get(key) or ""), quote=False)
+    return [
+        f'<article class="glass-card alumni-card reveal d{i % 3 + 1}">',
+        f'  <div class="alumni-photo"{_card_photo(person.get("photo"))}></div>',
+        '  <div class="alumni-body">',
+        f'    <h3>{text("name")}</h3>',
+        f'    <span class="member-role">{text("role")}</span>',
+        f'    <p>{text("bio")}</p>',
+        "    " + _card_link(person.get("link"), str(person.get("linkLabel") or "Learn more")),
+        "  </div>",
+        "</article>",
+    ]
+
+
+def _journal_card(post: dict, i: int) -> list[str]:
+    def text(key: str) -> str:
+        return html.escape(str(post.get(key) or ""), quote=False)
+    photos = [p for p in post.get("photos") or [] if str(p or "").strip()]
+    cover = _card_photo(post.get("cover"))
+    day = datetime.date.fromisoformat(str(post.get("date")))
+    button = (
+        f'<button type="button" class="card-link journal-photos-btn" data-post="{i}">'
+        f'View photos ({len(photos)}) <span class="arrow">&rarr;</span></button>'
+    )
+    return [
+        f'<article class="glass-card journal-card reveal d{i % 3 + 1}">',
+        f'  <div class="journal-cover{" has-photos" if photos else ""}"{cover}></div>' if cover else "",
+        '  <div class="journal-body">',
+        f'    <span class="journal-date">{day:%B} {day.day}, {day.year}</span>',
+        f'    <h3>{text("title")}</h3>',
+        f'    <span class="journal-place">{text("location")}</span>' if text("location") else "",
+        f'    <p>{text("excerpt")}</p>',
+        "    " + button if photos else "",
+        "    " + _card_link(post.get("link"), "Read more"),
+        "  </div>",
+        "</article>",
+    ]
+
+
+def cards_html(root: Path, page: str) -> str:
+    data = json.loads((root / CARD_PAGES[page][1]).read_text(encoding="utf-8"))
+    if CARD_PAGES[page][1] == "data/members.json":
+        limit = re.search(r'"(\d+)"', CARD_PAGES[page][0])
+        members = data["members"][: int(limit.group(1)) if limit else None]
+        cards = [_member_card(member, i) for i, member in enumerate(members)]
+    elif page == "pages/alumni.html":
+        cards = [_alumni_card(person, i) for i, person in enumerate(data["alumni"])]
+    else:
+        posts = sorted(data["posts"], key=lambda post: str(post.get("date")), reverse=True)
+        cards = [_journal_card(post, i) for i, post in enumerate(posts)]
+    lines = [" " * 10 + line for card in cards for line in card if line.strip()]
+    return "\n" + "\n".join(lines) + "\n" + " " * 8
+
+
+def _with_cards(root: Path, page: str) -> tuple[str, str]:
+    """Return the page as it is, and as it should be."""
+    text = (root / page).read_text(encoding="utf-8")
+    pattern = rf'(<div class="[^"]*" {CARD_PAGES[page][0]}>)(?:\s*<article\b.*?</article>)*\s*(</div>)'
+    cards = cards_html(root, page)
+    filled, count = re.subn(pattern, lambda m: m.group(1) + cards + m.group(2), text, flags=re.S)
+    if count != 1:
+        raise ValueError(f"expected one empty or filled {CARD_PAGES[page][0]} box, found {count}")
+    return text, filled
+
+
+def check_cards(root: Path) -> list[str]:
+    errors = []
+    for page, (_box, data) in CARD_PAGES.items():
+        try:
+            text, filled = _with_cards(root, page)
+        except (OSError, ValueError, KeyError, TypeError) as err:
+            errors.append(f"cards: could not compare {page} with {data}: {err}")
+            continue
+        if text != filled:
+            errors.append(f"cards: {page} does not match {data}. Run {WRITE_CARDS} to copy the data into the page.")
+    return errors
+
+
+def write_cards(root: Path) -> None:
+    for page in CARD_PAGES:
+        text, filled = _with_cards(root, page)
+        if text != filled:
+            (root / page).write_text(filled, encoding="utf-8")
+        print(f"{'Updated' if text != filled else 'Already matches'}: {page}")
 
 
 def _prev_nonspace(src: str, i: int) -> str:
@@ -1469,6 +1699,7 @@ CHECKS = [
     ("noscript", check_noscript),
     ("html", check_html),
     ("json", check_json),
+    ("cards", check_cards),
     ("escape", check_escape),
     ("images", check_images),
     ("copy", check_copy),
@@ -1569,6 +1800,24 @@ def self_test() -> list[str]:
         (root / "robots.txt").write_text(f"Sitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
         fails(check_sitemap(root), "sitemap", "sitemap lists pages/missing.html, which is not a file")
 
+        def dated(value: str) -> None:
+            (root / "sitemap.xml").write_text(f"<urlset><url><loc>{ORIGIN}/</loc>{value}</url></urlset>", encoding="utf-8")
+
+        day = datetime.date(2026, 12, 30)
+        identity = ("-c", "user.email=t@example.com", "-c", "user.name=T", "-c", "core.hooksPath=/dev/null")
+        dated("")
+        fails(check_sitemap_dates(root, "", day), "sitemap-date", "a page with no last-changed date")
+        dated("<lastmod>2027-01-15</lastmod>")
+        fails(check_sitemap_dates(root, "", day), "sitemap-date-future", "a last-changed date in the future")
+        dated("<lastmod>2026-12-01</lastmod>")
+        git(root, "init", "-b", "main")
+        git(root, "add", ".")
+        git(root, *identity, "commit", "-m", "base")
+        (root / "index.html").write_text("<html>new words</html>", encoding="utf-8")
+        fails(check_sitemap_dates(root, "HEAD", day), "sitemap-date-stale", "a page changed and its date stayed on December 1")
+        dated("<lastmod>2026-12-30</lastmod>")
+        passes(check_sitemap_dates(root, "HEAD", day), "sitemap date moved with the page")
+
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "css").mkdir()
@@ -1663,6 +1912,37 @@ def self_test() -> list[str]:
         for name in ("members.json", "journal.json", "alumni.json", "chapter.json", "instagram.json"):
             (root / "data" / name).write_text("{}", encoding="utf-8")
         fails(check_json(root), "json", "a gallery photo tagged service, which no page shows")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "data").mkdir()
+        (root / "pages").mkdir()
+        (root / "data" / "alumni.json").write_text(
+            json.dumps({"alumni": [{"name": "A. Brother", "role": "Pilot", "photo": "assets/a b.jpg", "bio": "Flies.", "link": "update-info.html"}]}),
+            encoding="utf-8",
+        )
+        (root / "data" / "journal.json").write_text(
+            json.dumps({"posts": [{"title": "Old", "date": "2025-01-02"}, {"title": "New", "date": "2026-01-02", "cover": "assets/n.jpg", "photos": ["assets/n.jpg"]}]}),
+            encoding="utf-8",
+        )
+        (root / "data" / "members.json").write_text(
+            json.dumps({"members": [{"name": "", "role": "President"}, {"name": "B. Brother", "role": "Treasurer", "phone": "(555) 555-0100"}]}),
+            encoding="utf-8",
+        )
+        (root / "index.html").write_text('<div class="member-grid" data-members="4"></div>', encoding="utf-8")
+        (root / "pages" / "leadership.html").write_text('<div class="member-grid" data-members></div>', encoding="utf-8")
+        (root / "pages" / "alumni.html").write_text('<div class="alumni-grid" data-alumni></div>', encoding="utf-8")
+        (root / "pages" / "journal.html").write_text('<div class="journal-grid" data-journal></div>', encoding="utf-8")
+        fails(check_cards(root), "cards", "an alumni page with no cards in it")
+        write_cards(root)
+        passes(check_cards(root), "cards after --write-cards")
+        news = (root / "pages" / "journal.html").read_text(encoding="utf-8")
+        if news.index("New") > news.index("Old"):
+            problems.append("cards: news posts should be newest first")
+        (root / "pages" / "alumni.html").write_text(
+            (root / "pages" / "alumni.html").read_text(encoding="utf-8").replace("Pilot", "Captain"), encoding="utf-8"
+        )
+        fails(check_cards(root), "cards-drift", "a job title edited in the page but not in data/alumni.json")
 
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -1870,6 +2150,9 @@ def main(argv: list[str]) -> int:
                 print(" -", problem)
             return 1
         print("\nSelf-test: every check failed on its broken example, and the good examples passed.")
+        return 0
+    if "--write-cards" in argv:
+        write_cards(ROOT)
         return 0
     errors = run_checks(ROOT)
     if errors:

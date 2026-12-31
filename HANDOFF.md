@@ -17,9 +17,10 @@ any AI tool are in `AGENTS.md`.
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Dec 30 contrast fixes are the latest publish (`732d70c`,
-  PR #8, with PR #7). Stylesheet is `main.css?v=51`. Before that: Dec 10
-  alumni year fields (`1052828`, PR #5, v49), Dec 1
+- **Live site:** the label cleanup (`678866c`, PR #9) went live Dec 30, after the
+  contrast fixes (`732d70c`, PR #8, with PR #7, stylesheet
+  `main.css?v=51`). Anything newer is under "Search and AI fixes" below.
+  Before that: Dec 10 alumni year fields (`1052828`, PR #5, v49), Dec 1
   ChatGPT-findings batch, Nov 28 timeline spine (`e61f0c9`, v48), Nov 28
   polish (`1c65147`, v46), Nov 13 polish (`5ee7602`), then Oct 24
   security/privacy. A push that does not change a page, stylesheet,
@@ -46,12 +47,55 @@ any AI tool are in `AGENTS.md`.
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** the pull request from
-  `cursor/remove-repeated-labels-c650`, waiting for the owner's review. It
-  removes seven small labels that repeated the heading below them: Home
-  "Visit the House", Why Theta Xi "Why Join", Recruitment "Common Questions",
-  Social "Chapter News", History "Timeline", Scholarships "Academics First",
-  and Meet the Officers "Chapter Officers". No stylesheet change.
+- **Search and AI fixes** (branch `cursor/ai-search-invisible-fixes-8a30`,
+  stylesheet `main.css?v=52`). Pending until this entry is on `main`; once it
+  is, they are published. Nothing on the pages looks different.
+  - The five notable alumni and the three news posts are now written into
+    `pages/alumni.html` and `pages/journal.html`, because most AI tools don't
+    run scripts. After editing `data/alumni.json` or `data/journal.json`, run
+    `python3 scripts/check_site.py --write-cards`. The check fails if the page
+    and the data file don't match. The officer cards work the same way.
+  - New titles for Recruitment, Scholarships, Academic Support
+    (`scholarship.html`), Alumni and Donate. The Scholarships description now
+    gives the two award amounts.
+  - `sitemap.xml` has a last-changed date for every page. Change a page's date
+    when its content changes.
+  - The home page's structured data links to the chapter's AUinvolve page.
+- **Spring rush, rush chair and service hours** (branch
+  `cursor/spring-rush-2027-8a30`, stylesheet `main.css?v=54`). Pending until
+  this entry is on `main`; once it is, they are published.
+  - **Take these down in February 2027:** Auburn's spring dates, the four
+    chapter events and the Instagram link in the "When can I rush?" card
+    (`pages/recruitment.html`), and the spring rush post in
+    `data/instagram.json`, which shows on Social and Brotherhood. The card's
+    `faq-dates` styles in `css/main.css` can go too.
+  - The rush contacts are Michael Askew, Recruitment Chairman,
+    (205) 601-9385, and Austin Ward, Assistant Recruitment Chairman,
+    (513) 704-2130. The email is still the chapter's shared address.
+  - **A new exec board is in place. Its names, photos and bios are still to
+    come from the owner.** The 2026 board is off the site, and its photos are
+    only in git history. Meet the Officers and Home show each position with
+    "Coming Soon". To fill one in:
+    1. Ask the officer whether his name, photo and bio may go on the site.
+    2. Save the photo as a 4:5 JPEG in
+       `assets/images/portraits/officers-2027/`.
+    3. In `data/members.json`, fill in the fields for his position. Anything
+       left blank keeps showing as "Coming Soon" or is left out.
+    4. Run `python3 scripts/check_site.py --write-cards` and set new dates for
+       Home and Meet the Officers in `sitemap.xml`.
+    5. For the group photo, the two `photo-soon` frames in `index.html` and
+       `pages/leadership.html` go back to
+       `<div class="media-bg" data-bg style="--bg:url('/assets/images/…'); …">`.
+       Update the caption, and the line under "The Executive Board".
+  - Home shows 587 service hours for 2025-26, from Auburn's Greek Life report
+    (485 in fall, 102 in spring). Update it when the next report comes out.
+  - The Instagram list stays at four. The Oct 2025 Taxi Bash post came off.
+- **Label cleanup went live** Dec 30, 2026, at 9:05 PM Eastern (`678866c`,
+  PR #9, one Netlify deploy). It removed seven small labels that
+  repeated the heading below them: Home "Visit the House", Why Theta Xi "Why
+  Join", Recruitment "Common Questions", Social "Chapter News", History
+  "Timeline", Scholarships "Academics First", and Meet the Officers "Chapter
+  Officers". No stylesheet change.
 - **Contrast fixes went live** Dec 30, 2026, at 8:49 PM Eastern (`732d70c`, PR #8,
   owner's approval, one Netlify deploy, stylesheet `main.css?v=51`). It took
   PR #7 (`6934040`) live too. An assistant checked the live site afterwards:

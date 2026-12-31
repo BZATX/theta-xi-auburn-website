@@ -1011,6 +1011,20 @@ main.hero-only::after {
 .ig-grid .instagram-media a:hover { text-decoration: underline; }
 .card-link:hover .arrow, .audience-card:hover .arrow { transform: translateX(5px); }
 
+/* Rush FAQ: the card with the rush dates is taller than the others, so where
+   the cards sit three across it takes a two by two block. */
+.faq-dates-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1.1rem 1.8rem;
+  margin-top: 1.1rem;
+}
+.faq-dates h4 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+.faq-dates ul + p { margin-top: 0.6rem; }
+@media (min-width: 1100px) {
+  .faq-dates { grid-column: span 2; grid-row: span 2; }
+}
+
 /* Split layout */
 .split {
   display: grid;
@@ -1157,6 +1171,16 @@ main.hero-only::after {
   transition: transform 0.8s var(--ease-smooth);
 }
 .member-card:hover .member-photo { transform: scale(1.04); }
+/* Photo still to come: the crest, faint, in the same frame and tint */
+.photo-soon { position: relative; background-color: rgba(0, 114, 206, 0.06); }
+.photo-soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/system/crest traditional.png") center / auto 42% no-repeat;
+  opacity: 0.4;
+}
+.media-bg.photo-soon::before { background-position: center 28%; } /* clear of the caption */
 .member-body { padding: 1.4rem 1.5rem 1.6rem; }
 .member-body h3 { font-size: 1.2rem; font-weight: 600; }
 .member-role {
@@ -2108,6 +2132,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
    stuck at opacity:0. Show it outright when scripting is unavailable. */
 @media (scripting: none) {
   .reveal { opacity: 1 !important; translate: none !important; }
+  .journal-photos-btn { display: none; } /* the photo viewer needs scripts */
 }
 
 /* Plain text menu for visitors with JavaScript turned off. Each page has it

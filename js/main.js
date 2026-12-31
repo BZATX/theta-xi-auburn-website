@@ -476,6 +476,25 @@ document.addEventListener("DOMContentLoaded", () => {
     mount.innerHTML = `<p class="load-error">${message}</p>`;
   };
 
+  /* Officers, notable alumni and Social news are also written into their pages, so
+     search and AI tools that don't run scripts can read them
+     (scripts/check_site.py --write-cards copies them from the data files).
+     Cards that already match the data are left alone: replacing them would
+     fade them in a second time. "written" is the page's own markup, read
+     before anything below adds to it. The comparison skips spacing and how a
+     site address is written (Netlify shortens "../pages/x.html" to "/pages/x"). */
+  const comparableCards = (html) => {
+    const cards = document.createElement("template");
+    cards.innerHTML = html;
+    cards.content.querySelectorAll("[href]").forEach((a) => {
+      a.setAttribute("href", new URL(a.getAttribute("href"), location.href).href.replace(/\.html(?=$|[?#])/, ""));
+    });
+    return cards.innerHTML.split(location.origin).join("").replace(/\s+/g, " ").replace(/> | </g, (gap) => gap.trim());
+  };
+  const showCards = (mount, written, html) => {
+    if (comparableCards(written) !== comparableCards(html)) mount.innerHTML = html;
+  };
+
   function loadData(name) {
     const loading = fetchData(name);
     dataLoads.push(loading);
@@ -559,7 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* Exec board / member bios */
-  // "Call or text (913) 300-1872" with separate Call (dialer) and Text
+  // "Call or text (555) 555-0100" with separate Call (dialer) and Text
   // (Messages) links. US numbers; a leading 1 is accepted but not required.
   // The number stays on one line when it fits (inline-block), and still
   // wraps inside itself with very large text rather than running off.
@@ -570,29 +589,32 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const memberMount = document.querySelector("[data-members]");
   if (memberMount) {
+    const written = memberMount.innerHTML;
     const limit = parseInt(memberMount.dataset.members, 10) || Infinity;
     loadData("members").then((data) => {
       if (!data || !Array.isArray(data.members)) {
+        if (memberMount.children.length) return; // the page's own cards are still there
         showLoadError(memberMount, `The officer list couldn't load. Please refresh the page, or email ${mailLink("thetaxibz@gmail.com")}.`);
         return;
       }
-      memberMount.innerHTML = data.members
+      // No name yet: the position with "Coming Soon". No photo yet: the crest.
+      showCards(memberMount, written, data.members
         .slice(0, limit)
         .map(
           (m, i) => `
         <article class="glass-card member-card reveal d${(i % 4) + 1}">
-          <div class="member-photo"${bgImage(m.photo)}></div>
+          <div class="member-photo${bgImage(m.photo) ? "" : " photo-soon"}"${bgImage(m.photo)}></div>
           <div class="member-body">
-            <h3>${esc(m.name)}</h3>
-            <span class="member-role">${esc(m.role)}</span>
+            <h3>${esc(m.name || m.role)}</h3>
+            <span class="member-role">${m.name ? esc(m.role) : "Coming Soon"}</span>
             ${m.major || m.hometown ? `<p class="member-meta">${esc([m.major, m.hometown].filter(Boolean).join(" · "))}</p>` : ""}
-            ${m.bio ? `<p class="member-bio">${esc(m.bio)}</p>` : ""}
+            ${m.bio ? `<p class="member-bio">${esc(m.bio)}</p>` : m.name ? `<p class="member-bio">${m.photo ? "Bio" : "Photo and bio"} coming soon.</p>` : ""}
             ${m.email ? `<a class="member-contact" href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}
             ${m.phone ? phoneLinks(m.phone) : ""}
           </div>
         </article>`
         )
-        .join("");
+        .join(""));
       observeReveals(memberMount);
       watchBgs(memberMount);
     });
@@ -601,12 +623,14 @@ document.addEventListener("DOMContentLoaded", () => {
   /* Notable alumni */
   const alumniMount = document.querySelector("[data-alumni]");
   if (alumniMount) {
+    const written = alumniMount.innerHTML;
     loadData("alumni").then((data) => {
       if (!data || !Array.isArray(data.alumni)) {
+        if (alumniMount.children.length) return; // the page's own cards are still there
         showLoadError(alumniMount, `The alumni list couldn't load. Please refresh the page, or email ${mailLink("betazetatxalumni@gmail.com")}.`);
         return;
       }
-      alumniMount.innerHTML = data.alumni
+      showCards(alumniMount, written, data.alumni
         .map(
           (a, i) => `
         <article class="glass-card alumni-card reveal d${(i % 3) + 1}">
@@ -619,7 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </article>`
         )
-        .join("");
+        .join(""));
       observeReveals(alumniMount);
       watchBgs(alumniMount);
     });
@@ -632,11 +656,18 @@ document.addEventListener("DOMContentLoaded", () => {
   /* Journal posts. data-journal="3" limits the count; data-journal-category="alumni"
      shows only posts with that category (the Alumni page's event archive). */
   document.querySelectorAll("[data-journal]").forEach((journalMount) => {
+    const written = journalMount.innerHTML;
     const limit = parseInt(journalMount.dataset.journal, 10) || Infinity;
     const category = journalMount.dataset.journalCategory;
     const section = journalMount.closest("[data-hide-if-empty]");
     loadData("journal").then((data) => {
       if (!data || !Array.isArray(data.posts)) {
+        if (journalMount.children.length) {
+          // The page's own cards are still there, but the photo lists are not.
+          journalMount.querySelectorAll(".journal-photos-btn").forEach((btn) => btn.remove());
+          journalMount.querySelectorAll(".has-photos").forEach((cover) => cover.classList.remove("has-photos"));
+          return;
+        }
         // The Alumni page's archive section just hides; elsewhere, say what happened.
         if (section) section.hidden = true;
         else showLoadError(journalMount, `The latest news couldn't load. Please refresh the page, or email ${mailLink("thetaxibz@gmail.com")}.`);
@@ -646,7 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .filter((p) => !category || p.category === category)
         .sort((a, b) => new Date(b.date) - new Date(a.date))
         .slice(0, limit);
-      journalMount.innerHTML = posts
+      showCards(journalMount, written, posts
         .map((p, i) => {
           const date = p.date
             ? new Date(p.date + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
@@ -666,7 +697,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </article>`;
         })
-        .join("");
+        .join(""));
       journalMount.querySelectorAll(".journal-card").forEach((card, i) => {
         const btn = card.querySelector(".journal-photos-btn");
         if (!btn) return;
