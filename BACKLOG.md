@@ -25,6 +25,9 @@ the owner or board, 10 done, 2 turned down, 1 no longer applies.
 Update, Dec 1, 2026: #3 is closed (owner confirmed a Grok bot monitors the
 alumni inbox). That leaves 7 waiting on the owner or board.
 
+Update, Dec 30, 2026: #52 is closed (the owner made www.auburnthetaxi.com the
+primary domain in Netlify). That leaves 6 waiting on the owner or board.
+
 ## Waiting on the owner or board
 
 These need a decision, an outside account, or a fact only a person can
@@ -44,13 +47,6 @@ confirm. Some have a small code change that follows.
   - Where: data/alumni.json:30 ·
     assets/images/portraits/jimmy-rane-auburn.jpg · README.md:262-275 (Photo
     credits)
-- **#52 Confirm which web address is the main one in Netlify** (needs the owner or board)
-  Ben Waters owns the Netlify account and Shaun owns the domain (owner,
-  Oct 23, 2026). Ben still needs to check in Netlify → Domain management
-  that www.auburnthetaxi.com is the primary domain and that
-  auburnthetaxi.com forwards to it. Before setting up any new subdomain, make sure it has
-  https, because the security header covers all subdomains.
-  - Where: Netlify → Domain management · _headers:7
 - **#54 Updates needed after officer elections and every year** (needs the owner or board)
   This is a recurring job. After elections, someone sends the new officers,
   photos and rush chairman's name and phone. Each summer, they send the IFC
@@ -299,6 +295,7 @@ small follow-up.
 - #28 README and PLAN docs are out of date, and PLAN wrongly says the Habitat photos are AI-generated (done)
 - #50 Remove the alumni reunion section after Oct 3 (done)
 - #51 Fix GitHub's default branch and protect the live branch (done)
+- #52 Confirm which web address is the main one in Netlify (done, Dec 30, 2026: www.auburnthetaxi.com is primary and the plain address forwards to it. Before setting up any new subdomain, make sure it has https, because the security header in `_headers` covers all subdomains.)
 - #53 Chapter news is almost a year old (done)
 
 Notes: #26, the owner dropped the Eric O'Neill photo credit on Oct 21, 2026.

@@ -61,6 +61,10 @@ any AI tool are in `AGENTS.md`.
   - `sitemap.xml` has a last-changed date for every page. Change a page's date
     when its content changes.
   - The home page's structured data links to the chapter's AUinvolve page.
+- **`www.auburnthetaxi.com` is the primary domain** in Netlify. The owner set it
+  on Dec 30, 2026, at about 9:40 PM Eastern. The plain address forwards to it
+  (301), and all 17 pages in the sitemap open there. The page tags and sitemap
+  already used `www`, so no page changed. This closed backlog #52.
 - **Dues in the Rush FAQ** (branch `cursor/rush-faq-dues-8a30`, stylesheet
   `main.css?v=55`). Pending until this entry is on `main`; once it is, it is
   published. "Does rushing cost anything?" gives the 2026 dues and a cost table
