@@ -49,8 +49,15 @@ So:
 - A push that only changes notes (not a page, the stylesheet, a script, the
   data files, or a photo) does not publish and does not use a credit. Netlify
   shows that deploy as skipped. That is expected. Don't trigger a deploy for it.
-- If a push that does change the site is skipped, check the credits, then use
-  Netlify → Deploys → Trigger deploy → Deploy site instead of pushing again.
+- If a push that does change the site doesn't go live, open it under Netlify →
+  Deploys and read its message before doing anything else:
+  - **"Canceled build due to no content change"** means the skip rule
+    (`scripts/netlify_ignore.sh`) stopped it, not credits. Tell the assistant,
+    so the rule gets fixed. Trigger deploy may not help: a 2022 answer on
+    Netlify's forum says that button runs the same rule.
+  - **A message about credits or a paused project** means waiting for credits
+    to reset or adding some. Then use Trigger deploy → Deploy site.
+  - Either way, don't push again to force it.
 
 ### Example requests that work well
 
