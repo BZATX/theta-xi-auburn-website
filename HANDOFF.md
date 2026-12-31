@@ -61,6 +61,22 @@ any AI tool are in `AGENTS.md`.
   - `sitemap.xml` has a last-changed date for every page. Change a page's date
     when its content changes.
   - The home page's structured data links to the chapter's AUinvolve page.
+- **Spring rush, rush chair and service hours** (branch
+  `cursor/spring-rush-2027-8a30`, stylesheet `main.css?v=53`). Pending until
+  this entry is on `main`; once it is, they are published.
+  - **Take these down in February 2027:** Auburn's spring dates, the four
+    chapter events and the Instagram link in the "When can I rush?" card
+    (`pages/recruitment.html`), and the spring rush post in
+    `data/instagram.json`, which shows on Social and Brotherhood. The card's
+    `faq-dates` styles in `css/main.css` can go too.
+  - The rush contact is now Michael Askew, (205) 601-9385. The email is still
+    the chapter's shared address.
+  - **A new exec board is in place. Its photos and bios are still to come from
+    the owner.** Until then Meet the Officers shows the 2026 board, and Joe
+    Goza's card there has the new rush number.
+  - Home shows 587 service hours for 2025-26, from Auburn's Greek Life report
+    (485 in fall, 102 in spring). Update it when the next report comes out.
+  - The Instagram list stays at four. The Oct 2025 Taxi Bash post came off.
 - **Label cleanup went live** Dec 30, 2026, at 9:05 PM Eastern (`678866c`,
   PR #9, one Netlify deploy). It removed seven small labels that
   repeated the heading below them: Home "Visit the House", Why Theta Xi "Why

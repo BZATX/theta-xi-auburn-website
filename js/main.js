@@ -578,7 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* Exec board / member bios */
-  // "Call or text (913) 300-1872" with separate Call (dialer) and Text
+  // "Call or text (555) 555-0100" with separate Call (dialer) and Text
   // (Messages) links. US numbers; a leading 1 is accepted but not required.
   // The number stays on one line when it fits (inline-block), and still
   // wraps inside itself with very large text rather than running off.
