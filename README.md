@@ -116,18 +116,18 @@ JSON that the pages read when they load.
 
 | File | What it holds | Where it shows |
 | --- | --- | --- |
-| `data/members.json` | Exec board: name, role, major, hometown, photo, bio, email, optional phone (shown as separate "Call" and "text" links) | Meet the Officers page (`pages/leadership.html`), and the first 4 on the home page |
+| `data/members.json` | Exec board: name, role, major, hometown, photo, bio, email, optional phone (shown as separate "Call" and "text" links). A blank name, photo or bio shows as "Coming Soon" | Meet the Officers page (`pages/leadership.html`), and the first 4 on the home page |
 | `data/journal.json` | News posts: title, date (YYYY-MM-DD), cover, excerpt, link. Optional: `location`; `photos` (a list of image paths; adds a "View photos" button that opens a photo viewer); `category` (`alumni` also lists the post under Past Alumni Events on the Alumni page) | Social page (`pages/journal.html`), the newest 3 on the home page, and `alumni` posts on the Alumni page |
 | `data/gallery.json` | Photos with a caption and a category | Brotherhood page only (category `brotherhood`). No page shows other categories. |
 | `data/alumni.json` | Notable alumni cards | Alumni page, "Notable Alumni" section |
 | `data/chapter.json` | Home page stats (founded, years at Auburn, active brothers, service hours) | Home page stats strip. Its contact and rush fields are **not used** anywhere; see below. |
 | `data/instagram.json` | Board-picked Instagram post links, shown as Instagram's own free embeds. Refresh twice a year by swapping the links (post → share → copy link). | Social page and Brotherhood page |
 
-**Notable alumni and Social news are in two places:** the data file and the
+**Officers, notable alumni and Social news are in two places:** the data file and the
 page itself, so search and AI tools that don't run scripts can read them.
-After editing `data/alumni.json` or `data/journal.json`, run
-`python3 scripts/check_site.py --write-cards` to copy the change into
-`pages/alumni.html` and `pages/journal.html`. The check fails if they don't
+After editing `data/members.json`, `data/alumni.json` or `data/journal.json`,
+run `python3 scripts/check_site.py --write-cards` to copy the change into the
+pages. The check fails if they don't
 match.
 
 **When a page's content changes, set its `<lastmod>` in `sitemap.xml`** to that
@@ -153,7 +153,7 @@ stylesheet version.
 
 | Folder | Holds |
 | --- | --- |
-| `portraits/` | Notable alumni headshots; current officers in `portraits/officers-2026/` |
+| `portraits/` | Notable alumni headshots; officers go in a folder for the year, such as `portraits/officers-2027/` |
 | `dynamic/` | Event and page photos (tailgate, Taxi Bash, Habitat, refounding, founding fathers) |
 | `events/` | Photo sets for news posts (the "View photos" viewer) |
 | `backgrounds/` | Large top-of-page photos |

@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mount.innerHTML = `<p class="load-error">${message}</p>`;
   };
 
-  /* Notable alumni and Social news are also written into their pages, so
+  /* Officers, notable alumni and Social news are also written into their pages, so
      search and AI tools that don't run scripts can read them
      (scripts/check_site.py --write-cards copies them from the data files).
      Cards that already match the data are left alone: replacing them would
@@ -589,29 +589,32 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const memberMount = document.querySelector("[data-members]");
   if (memberMount) {
+    const written = memberMount.innerHTML;
     const limit = parseInt(memberMount.dataset.members, 10) || Infinity;
     loadData("members").then((data) => {
       if (!data || !Array.isArray(data.members)) {
+        if (memberMount.children.length) return; // the page's own cards are still there
         showLoadError(memberMount, `The officer list couldn't load. Please refresh the page, or email ${mailLink("thetaxibz@gmail.com")}.`);
         return;
       }
-      memberMount.innerHTML = data.members
+      // No name yet: the position with "Coming Soon". No photo yet: the crest.
+      showCards(memberMount, written, data.members
         .slice(0, limit)
         .map(
           (m, i) => `
         <article class="glass-card member-card reveal d${(i % 4) + 1}">
-          <div class="member-photo"${bgImage(m.photo)}></div>
+          <div class="member-photo${bgImage(m.photo) ? "" : " photo-soon"}"${bgImage(m.photo)}></div>
           <div class="member-body">
-            <h3>${esc(m.name)}</h3>
-            <span class="member-role">${esc(m.role)}</span>
+            <h3>${esc(m.name || m.role)}</h3>
+            <span class="member-role">${m.name ? esc(m.role) : "Coming Soon"}</span>
             ${m.major || m.hometown ? `<p class="member-meta">${esc([m.major, m.hometown].filter(Boolean).join(" · "))}</p>` : ""}
-            ${m.bio ? `<p class="member-bio">${esc(m.bio)}</p>` : ""}
+            ${m.bio ? `<p class="member-bio">${esc(m.bio)}</p>` : m.name ? `<p class="member-bio">${m.photo ? "Bio" : "Photo and bio"} coming soon.</p>` : ""}
             ${m.email ? `<a class="member-contact" href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}
             ${m.phone ? phoneLinks(m.phone) : ""}
           </div>
         </article>`
         )
-        .join("");
+        .join(""));
       observeReveals(memberMount);
       watchBgs(memberMount);
     });

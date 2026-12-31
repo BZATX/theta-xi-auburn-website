@@ -54,7 +54,7 @@ any AI tool are in `AGENTS.md`.
     `pages/alumni.html` and `pages/journal.html`, because most AI tools don't
     run scripts. After editing `data/alumni.json` or `data/journal.json`, run
     `python3 scripts/check_site.py --write-cards`. The check fails if the page
-    and the data file don't match. Officers are left out on purpose.
+    and the data file don't match. The officer cards work the same way.
   - New titles for Recruitment, Scholarships, Academic Support
     (`scholarship.html`), Alumni and Donate. The Scholarships description now
     gives the two award amounts.
@@ -69,11 +69,24 @@ any AI tool are in `AGENTS.md`.
     (`pages/recruitment.html`), and the spring rush post in
     `data/instagram.json`, which shows on Social and Brotherhood. The card's
     `faq-dates` styles in `css/main.css` can go too.
-  - The rush contact is now Michael Askew, (205) 601-9385. The email is still
-    the chapter's shared address.
-  - **A new exec board is in place. Its photos and bios are still to come from
-    the owner.** Until then Meet the Officers shows the 2026 board, and Joe
-    Goza's card there has the new rush number.
+  - The rush contacts are Michael Askew, Recruitment Chairman,
+    (205) 601-9385, and Austin Ward, Assistant Recruitment Chairman,
+    (513) 704-2130. The email is still the chapter's shared address.
+  - **A new exec board is in place. Its names, photos and bios are still to
+    come from the owner.** The 2026 board is off the site, and its photos are
+    only in git history. Meet the Officers and Home show each position with
+    "Coming Soon". To fill one in:
+    1. Ask the officer whether his name, photo and bio may go on the site.
+    2. Save the photo as a 4:5 JPEG in
+       `assets/images/portraits/officers-2027/`.
+    3. In `data/members.json`, fill in the fields for his position. Anything
+       left blank keeps showing as "Coming Soon" or is left out.
+    4. Run `python3 scripts/check_site.py --write-cards` and set new dates for
+       Home and Meet the Officers in `sitemap.xml`.
+    5. For the group photo, the two `photo-soon` frames in `index.html` and
+       `pages/leadership.html` go back to
+       `<div class="media-bg" data-bg style="--bg:url('/assets/images/…'); …">`.
+       Update the caption, and the line under "The Executive Board".
   - Home shows 587 service hours for 2025-26, from Auburn's Greek Life report
     (485 in fall, 102 in spring). Update it when the next report comes out.
   - The Instagram list stays at four. The Oct 2025 Taxi Bash post came off.

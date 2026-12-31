@@ -8,8 +8,8 @@ Run from anywhere:
     python3 scripts/check_site.py --write-cards
 
 The first command checks this repo. The second builds a tiny broken example
-for each check and confirms the check reports it. The third copies the notable
-alumni and news posts from data/ into their pages. Uses only the Python
+for each check and confirms the check reports it. The third copies the
+officers, notable alumni and news posts from data/ into their pages. Uses only the Python
 standard library.
 """
 
@@ -1035,9 +1035,9 @@ def check_json(root: Path) -> list[str]:
     members, _path = load("members.json")
     if isinstance(members, dict):
         for i, member in enumerate(members.get("members") or []):
-            for key in ("name", "role", "photo"):
-                if not str(member.get(key, "")).strip():
-                    errors.append(f"json: data/members.json member {i + 1} needs {key}")
+            # A blank name, photo or bio shows as "Coming Soon".
+            if not str(member.get("role", "")).strip():
+                errors.append(f"json: data/members.json member {i + 1} needs role")
             photo = str(member.get("photo", ""))
             if photo and not re.search(r"\.(?:jpe?g|png|webp|gif|svg)$", photo, re.I):
                 errors.append(f"json: data/members.json photo for {member.get('name', i)} is not an image path")
@@ -1090,10 +1090,12 @@ def check_json(root: Path) -> list[str]:
     return errors
 
 
-# The notable alumni and the news posts are written into their pages as well as
+# The officers, notable alumni and news posts are written into their pages as well as
 # read from data/, because most search and AI tools don't run scripts. These
 # follow the card templates in js/main.js, which leaves matching cards alone.
 CARD_PAGES = {
+    "index.html": ('data-members="4"', "data/members.json"),
+    "pages/leadership.html": ("data-members", "data/members.json"),
     "pages/alumni.html": ("data-alumni", "data/alumni.json"),
     "pages/journal.html": ("data-journal", "data/journal.json"),
 }
@@ -1121,6 +1123,38 @@ def _card_link(value: object, label: str) -> str:
     else:
         raise ValueError(f"the link {link!r} should be a full https:// address or a page such as update-info.html")
     return f'<a class="card-link" {attrs}>{html.escape(label, quote=False)} <span class="arrow">&rarr;</span></a>'
+
+
+def _phone_links(value: object) -> str:
+    number = html.escape(str(value))
+    digits = re.sub(r"\D", "", str(value))
+    digits = digits[1:] if len(digits) == 11 and digits[0] == "1" else digits
+    return (
+        f'<p class="member-contact member-phone"><a href="tel:+1{digits}" aria-label="Call {number}">Call</a> or '
+        f'<a href="sms:+1{digits}" aria-label="Text {number}">text</a> <span style="display:inline-block">{number}</span></p>'
+    )
+
+
+def _member_card(member: dict, i: int) -> list[str]:
+    def text(key: str) -> str:
+        return html.escape(str(member.get(key) or ""), quote=False)
+    photo = _card_photo(member.get("photo"))
+    name, role, email = text("name"), text("role"), html.escape(str(member.get("email") or ""))
+    meta = " · ".join(part for part in (text("major"), text("hometown")) if part)
+    bio = text("bio") or (f"{'Bio' if photo else 'Photo and bio'} coming soon." if name else "")
+    return [
+        f'<article class="glass-card member-card reveal d{i % 4 + 1}">',
+        f'  <div class="member-photo{"" if photo else " photo-soon"}"{photo}></div>',
+        '  <div class="member-body">',
+        f'    <h3>{name or role}</h3>',
+        f'    <span class="member-role">{role if name else "Coming Soon"}</span>',
+        f'    <p class="member-meta">{meta}</p>' if meta else "",
+        f'    <p class="member-bio">{bio}</p>' if bio else "",
+        f'    <a class="member-contact" href="mailto:{email}">{email}</a>' if email else "",
+        "    " + _phone_links(member["phone"]) if member.get("phone") else "",
+        "  </div>",
+        "</article>",
+    ]
 
 
 def _alumni_card(person: dict, i: int) -> list[str]:
@@ -1166,7 +1200,11 @@ def _journal_card(post: dict, i: int) -> list[str]:
 
 def cards_html(root: Path, page: str) -> str:
     data = json.loads((root / CARD_PAGES[page][1]).read_text(encoding="utf-8"))
-    if page == "pages/alumni.html":
+    if CARD_PAGES[page][1] == "data/members.json":
+        limit = re.search(r'"(\d+)"', CARD_PAGES[page][0])
+        members = data["members"][: int(limit.group(1)) if limit else None]
+        cards = [_member_card(member, i) for i, member in enumerate(members)]
+    elif page == "pages/alumni.html":
         cards = [_alumni_card(person, i) for i, person in enumerate(data["alumni"])]
     else:
         posts = sorted(data["posts"], key=lambda post: str(post.get("date")), reverse=True)
@@ -1887,6 +1925,12 @@ def self_test() -> list[str]:
             json.dumps({"posts": [{"title": "Old", "date": "2025-01-02"}, {"title": "New", "date": "2026-01-02", "cover": "assets/n.jpg", "photos": ["assets/n.jpg"]}]}),
             encoding="utf-8",
         )
+        (root / "data" / "members.json").write_text(
+            json.dumps({"members": [{"name": "", "role": "President"}, {"name": "B. Brother", "role": "Treasurer", "phone": "(555) 555-0100"}]}),
+            encoding="utf-8",
+        )
+        (root / "index.html").write_text('<div class="member-grid" data-members="4"></div>', encoding="utf-8")
+        (root / "pages" / "leadership.html").write_text('<div class="member-grid" data-members></div>', encoding="utf-8")
         (root / "pages" / "alumni.html").write_text('<div class="alumni-grid" data-alumni></div>', encoding="utf-8")
         (root / "pages" / "journal.html").write_text('<div class="journal-grid" data-journal></div>', encoding="utf-8")
         fails(check_cards(root), "cards", "an alumni page with no cards in it")

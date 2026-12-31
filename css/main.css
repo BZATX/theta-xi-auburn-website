@@ -1171,6 +1171,16 @@ main.hero-only::after {
   transition: transform 0.8s var(--ease-smooth);
 }
 .member-card:hover .member-photo { transform: scale(1.04); }
+/* Photo still to come: the crest, faint, in the same frame and tint */
+.photo-soon { position: relative; background-color: rgba(0, 114, 206, 0.06); }
+.photo-soon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/system/crest traditional.png") center / auto 42% no-repeat;
+  opacity: 0.4;
+}
+.media-bg.photo-soon::before { background-position: center 28%; } /* clear of the caption */
 .member-body { padding: 1.4rem 1.5rem 1.6rem; }
 .member-body h3 { font-size: 1.2rem; font-weight: 600; }
 .member-role {
