@@ -17,11 +17,9 @@ any AI tool are in `AGENTS.md`.
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Dec 10 alumni year-fields change is the latest publish
-  (`1052828` from `cursor/alumni-year-fields-aea4`, PR #5, owner's
-  "push to main"). Update Your Info now has separate Initiation Year and
-  Graduation Year fields (at least one required). Privacy page wording
-  matches. Stylesheet is still `main.css?v=49`. Before that: Dec 1
+- **Live site:** the Dec 30 contrast fixes are the latest publish (`732d70c`,
+  PR #8, with PR #7). Stylesheet is `main.css?v=51`. Before that: Dec 10
+  alumni year fields (`1052828`, PR #5, v49), Dec 1
   ChatGPT-findings batch, Nov 28 timeline spine (`e61f0c9`, v48), Nov 28
   polish (`1c65147`, v46), Nov 13 polish (`5ee7602`), then Oct 24
   security/privacy. A push that does not change a page, stylesheet,
@@ -48,20 +46,25 @@ any AI tool are in `AGENTS.md`.
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** two batches, in one publish. PR #7 was merged to
-  `main` on Dec 30, 2026, at 8:14 PM Eastern (`6934040`, owner's approval), but
-  Netlify canceled its deploy. It goes live when the PR from
-  `cursor/contrast-older-misses-c650` is merged. Until then the live site is
-  still the Dec 10 version with `main.css?v=49`.
-  - PR #7 (stylesheet v50): 20 small texts and lines over photos now reach
-    4.5:1. Small gray and small blue text is a little stronger on every page,
-    and the Auburn sign and tailgate photos are slightly darker.
-  - The second PR (stylesheet v51): see-through buttons on the photo banners
-    turn darker under the mouse instead of lighter; the plain Instagram link
-    and the "404" label reach 4.5:1; the small "For Families" label above "For
-    Parents" is gone; and the skip rule is fixed (next item).
-  - After it publishes, check the live pages and update this file.
-- **Why PR #7 did not publish:** not credits. Netlify's message was "Canceled
+- **Waiting to go live:** the pull request from
+  `cursor/remove-repeated-labels-c650`, waiting for the owner's review. It
+  removes seven small labels that repeated the heading below them: Home
+  "Visit the House", Why Theta Xi "Why Join", Recruitment "Common Questions",
+  Social "Chapter News", History "Timeline", Scholarships "Academics First",
+  and Meet the Officers "Chapter Officers". No stylesheet change.
+- **Contrast fixes went live** Dec 30, 2026, at 8:49 PM Eastern (`732d70c`, PR #8,
+  owner's approval, one Netlify deploy, stylesheet `main.css?v=51`). It took
+  PR #7 (`6934040`) live too. An assistant checked the live site afterwards:
+  every page serves v51, and a sample of the changed text on a phone and a
+  laptop, light and dark, reads 4.6:1 or higher.
+  - PR #7: 20 small texts and lines over photos now reach 4.5:1. Small gray
+    and small blue text is a little stronger on every page, and the Auburn
+    sign and tailgate photos are slightly darker.
+  - PR #8: see-through buttons on the photo banners turn darker under the
+    mouse instead of lighter; the plain Instagram link and the "404" label
+    reach 4.5:1; the small "For Families" label above "For Parents" is gone;
+    and the skip rule is fixed (next item).
+- **Why PR #7 did not publish at first:** not credits. Netlify's message was "Canceled
   build due to no content change", which is what it says when
   `scripts/netlify_ignore.sh` decides to skip. The script gives the right
   answer against every earlier commit on `main`. It only skipped when compared
@@ -225,11 +228,11 @@ descriptions and link previews; a content security policy (test mode on
 public pages); and many fixes to the `/admin` editor, which was retired
 soon after (see below).
 
-Versions on the live site: `main.css?v=49` on every page since the Dec 1
-ChatGPT-findings publish (v48 was the Nov 28 spine fix; v46 the earlier
-Nov 28 polish; v45 the Nov 13 polish; v44 the Instagram columns on Oct 22).
-`main` has 50 (PR #7, not live yet) and the PR after it has 51. The next
-stylesheet change after those needs 52.
+Versions on the live site: `main.css?v=51` on every page since the Dec 30
+contrast publish (v50 was PR #7 and never went out on its own; v49 the Dec 1
+ChatGPT-findings publish; v48 the Nov 28 spine fix; v46 the earlier Nov 28
+polish; v45 the Nov 13 polish; v44 the Instagram columns on Oct 22).
+The next stylesheet change needs 52.
 
 Testing: three rounds of independent checks before publishing (every page at
 320 to 1280px, light and dark, JavaScript off, print, large text, keyboard,
