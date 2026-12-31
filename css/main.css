@@ -2108,6 +2108,7 @@ textarea.form-control { min-height: 130px; resize: vertical; }
    stuck at opacity:0. Show it outright when scripting is unavailable. */
 @media (scripting: none) {
   .reveal { opacity: 1 !important; translate: none !important; }
+  .journal-photos-btn { display: none; } /* the photo viewer needs scripts */
 }
 
 /* Plain text menu for visitors with JavaScript turned off. Each page has it

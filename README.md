@@ -123,6 +123,17 @@ JSON that the pages read when they load.
 | `data/chapter.json` | Home page stats (founded, years at Auburn, active brothers, service hours) | Home page stats strip. Its contact and rush fields are **not used** anywhere; see below. |
 | `data/instagram.json` | Board-picked Instagram post links, shown as Instagram's own free embeds. Refresh twice a year by swapping the links (post → share → copy link). | Social page and Brotherhood page |
 
+**Notable alumni and Social news are in two places:** the data file and the
+page itself, so search and AI tools that don't run scripts can read them.
+After editing `data/alumni.json` or `data/journal.json`, run
+`python3 scripts/check_site.py --write-cards` to copy the change into
+`pages/alumni.html` and `pages/journal.html`. The check fails if they don't
+match.
+
+**When a page's content changes, set its `<lastmod>` in `sitemap.xml`** to that
+day's date. A new stylesheet number alone doesn't count. The check fails if a
+date is missing, in the future, or clearly out of date.
+
 **Contact details are written into the pages, not read from `chapter.json`.**
 To change the chapter email, address or social links, edit `js/layout.js`
 (the `SOCIALS` list and the footer), the structured data near the top of

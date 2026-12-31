@@ -17,9 +17,10 @@ any AI tool are in `AGENTS.md`.
   through AI coding assistants and GitHub. The `/admin` browser editor was
   decommissioned in Oct 2026 (owner, Oct 21), and its files were removed
   from the site in a third publish that evening.
-- **Live site:** the Dec 30 contrast fixes are the latest publish (`732d70c`,
-  PR #8, with PR #7). Stylesheet is `main.css?v=51`. Before that: Dec 10
-  alumni year fields (`1052828`, PR #5, v49), Dec 1
+- **Live site:** the label cleanup (`678866c`, PR #9) went live Dec 30, after the
+  contrast fixes (`732d70c`, PR #8, with PR #7, stylesheet
+  `main.css?v=51`). Anything newer is under "Search and AI fixes" below.
+  Before that: Dec 10 alumni year fields (`1052828`, PR #5, v49), Dec 1
   ChatGPT-findings batch, Nov 28 timeline spine (`e61f0c9`, v48), Nov 28
   polish (`1c65147`, v46), Nov 13 polish (`5ee7602`), then Oct 24
   security/privacy. A push that does not change a page, stylesheet,
@@ -46,12 +47,26 @@ any AI tool are in `AGENTS.md`.
 - **Instagram list went live** Oct 22, 2026, at 2:07 PM Eastern
   (`main` `b82651b`). The initiation post is first on Journal and
   Brotherhood, and the summer rush schedule post is gone.
-- **Waiting to go live:** the pull request from
-  `cursor/remove-repeated-labels-c650`, waiting for the owner's review. It
-  removes seven small labels that repeated the heading below them: Home
-  "Visit the House", Why Theta Xi "Why Join", Recruitment "Common Questions",
-  Social "Chapter News", History "Timeline", Scholarships "Academics First",
-  and Meet the Officers "Chapter Officers". No stylesheet change.
+- **Search and AI fixes** (branch `cursor/ai-search-invisible-fixes-8a30`,
+  stylesheet `main.css?v=52`). Pending until this entry is on `main`; once it
+  is, they are published. Nothing on the pages looks different.
+  - The five notable alumni and the three news posts are now written into
+    `pages/alumni.html` and `pages/journal.html`, because most AI tools don't
+    run scripts. After editing `data/alumni.json` or `data/journal.json`, run
+    `python3 scripts/check_site.py --write-cards`. The check fails if the page
+    and the data file don't match. Officers are left out on purpose.
+  - New titles for Recruitment, Scholarships, Academic Support
+    (`scholarship.html`), Alumni and Donate. The Scholarships description now
+    gives the two award amounts.
+  - `sitemap.xml` has a last-changed date for every page. Change a page's date
+    when its content changes.
+  - The home page's structured data links to the chapter's AUinvolve page.
+- **Label cleanup went live** Dec 30, 2026, at 9:05 PM Eastern (`678866c`,
+  PR #9, one Netlify deploy). It removed seven small labels that
+  repeated the heading below them: Home "Visit the House", Why Theta Xi "Why
+  Join", Recruitment "Common Questions", Social "Chapter News", History
+  "Timeline", Scholarships "Academics First", and Meet the Officers "Chapter
+  Officers". No stylesheet change.
 - **Contrast fixes went live** Dec 30, 2026, at 8:49 PM Eastern (`732d70c`, PR #8,
   owner's approval, one Netlify deploy, stylesheet `main.css?v=51`). It took
   PR #7 (`6934040`) live too. An assistant checked the live site afterwards:
